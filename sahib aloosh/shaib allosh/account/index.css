@@ -1,0 +1,545 @@
+/* =========================================================
+   ملف التصميم الموحد - واجهة الزبائن (Storefront)
+   المشروع: متجر صاحب علوش لتجارة الأعشاب والكوزمتك
+   الإصدار: 1.0 - RTL Supported
+   =========================================================
+*/
+
+/* --- 1. المتغيرات والأساسيات (Variables & Reset) --- */
+:root {
+    --primary: #2C5F2D;       /* أخضر زيتي أساسي */
+    --primary-light: #97BC62; /* أخضر فاتح */
+    --accent: #D4A373;        /* لون خشبي / بهارات */
+    --bg-color: #F8F9FA;      /* خلفية الموقع */
+    --surface: #FFFFFF;       /* لون البطاقات والعناصر */
+    --text-main: #2D3748;     /* النص الرئيسي الداكن */
+    --text-muted: #718096;    /* النص الثانوي الفاتح */
+    --border-color: #EDF2F7;  /* لون الحدود */
+    
+    --danger: #E53E3E;
+    --success: #38A169;
+    --warning: #DD6B20;
+
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 25px rgba(44, 95, 45, 0.1);
+    
+    --border-radius: 16px;
+    --transition: 0.3s ease-in-out;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-top: 80px; /* لتعويض مساحة الهيدر الثابت */
+    padding-bottom: 80px; /* لتعويض مساحة شريط التنقل السفلي في الموبايل */
+    -webkit-font-smoothing: antialiased;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; outline: none; }
+input, textarea, select { font-family: inherit; }
+
+/* إخفاء شريط التمرير للقوائم الأفقية */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 10px; }
+.products-scroll::-webkit-scrollbar { display: none; } /* إخفاء في الهاتف */
+
+/* --- 2. الهيدر والشريط العلوي (Header) --- */
+.header {
+    background-color: var(--surface);
+    box-shadow: var(--shadow-md);
+    position: fixed;
+    top: 0; right: 0; left: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    border-radius: 12px;
+    display: flex; justify-content: center; align-items: center;
+    font-size: 18px;
+}
+
+.brand-text h1 { font-size: 18px; font-weight: 900; margin: 0; color: var(--text-main); line-height: 1.2; }
+.brand-text span { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+
+.desktop-nav {
+    display: none; /* مخفي في الموبايل */
+    list-style: none;
+    gap: 25px;
+    margin: 0; padding: 0;
+}
+
+.desktop-nav a {
+    font-weight: 700;
+    color: var(--text-muted);
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.desktop-nav a:hover, .desktop-nav a.active {
+    color: var(--primary);
+}
+
+.search-bar-desktop {
+    display: none; /* مخفي في الموبايل */
+    flex: 1;
+    max-width: 400px;
+    position: relative;
+}
+
+.search-bar-desktop input, .mobile-search-box input {
+    width: 100%;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    padding: 10px 40px 10px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+    transition: var(--transition);
+}
+
+.search-bar-desktop input:focus, .mobile-search-box input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.1);
+    background: var(--surface);
+}
+
+.search-bar-desktop i, .mobile-search-box i {
+    position: absolute;
+    right: 15px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.cart-btn {
+    background: none; border: none;
+    font-size: 22px; color: var(--text-main);
+    position: relative; cursor: pointer;
+    transition: var(--transition);
+}
+
+.cart-btn:hover { color: var(--primary); }
+
+.cart-badge {
+    position: absolute;
+    top: -5px; right: -8px;
+    background: var(--danger);
+    color: white;
+    font-size: 10px; font-weight: 900;
+    width: 18px; height: 18px;
+    display: flex; justify-content: center; align-items: center;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+}
+
+/* محرك البحث للموبايل */
+.mobile-search-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.mobile-search-box {
+    position: relative;
+    display: block;
+}
+
+/* --- 3. شريط التنقل السفلي (Mobile Bottom Nav) --- */
+.mobile-bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--surface);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 5px;
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+    z-index: 100;
+    border-top: 1px solid var(--border-color);
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+}
+
+.mobile-bottom-nav .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-muted);
+    font-size: 20px;
+    transition: var(--transition);
+    position: relative;
+}
+
+.mobile-bottom-nav .nav-item span {
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.mobile-bottom-nav .nav-item.active, .mobile-bottom-nav .nav-item:hover {
+    color: var(--primary);
+}
+
+.icon-badge-nav {
+    position: absolute;
+    top: -5px; right: 5px;
+    background: var(--danger);
+    color: white;
+    font-size: 9px; font-weight: 900;
+    padding: 2px 5px;
+    border-radius: 10px;
+    border: 2px solid var(--surface);
+}
+
+/* --- 4. تخطيط الصفحة الرئيسية والمنتجات (Home & Products) --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+.store-section {
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-main);
+}
+
+/* التمرير الأفقي (Horizontal Scroll) */
+.products-scroll {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 15px;
+    margin: 0 -15px;
+    padding: 5px 15px 15px 15px;
+}
+
+/* كرت المنتج (Product Card) */
+.product-card {
+    min-width: 160px;
+    max-width: 180px;
+    background: var(--surface);
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-3px);
+}
+
+.product-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    background: #f8fafc;
+}
+
+.btn-wishlist {
+    position: absolute;
+    top: 8px; right: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    z-index: 10;
+    transition: var(--transition);
+    display: flex; justify-content: center; align-items: center;
+}
+
+.btn-wishlist.active { color: var(--danger); }
+.btn-wishlist.active i { font-weight: 900; }
+
+.product-info {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-info h3 {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    flex: 1;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.product-price {
+    font-size: 15px;
+    font-weight: 900;
+    color: var(--primary);
+}
+
+.btn-add-cart {
+    background: var(--primary);
+    color: white;
+    border: none;
+    width: 32px; height: 32px;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex; justify-content: center; align-items: center;
+    transition: var(--transition);
+}
+
+.btn-add-cart:hover { background: var(--primary-light); }
+
+/* --- 5. سلة المشتريات الجانبية (Cart Sidebar) --- */
+.cart-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(45, 55, 72, 0.5);
+    backdrop-filter: blur(3px);
+    z-index: 900;
+    opacity: 0; visibility: hidden;
+    transition: var(--transition);
+}
+.cart-overlay.active { opacity: 1; visibility: visible; }
+
+.cart-sidebar {
+    position: fixed;
+    top: 0; left: 0; /* في الـ RTL السلة تخرج من اليسار */
+    width: 320px; max-width: 85vw;
+    height: 100vh;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    display: flex; flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cart-sidebar.active { transform: translateX(0); }
+
+.cart-header {
+    padding: 20px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex; justify-content: space-between; align-items: center;
+}
+.cart-header h2 { font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 8px; margin: 0; }
+.close-cart { background: #f1f5f9; border: none; width: 35px; height: 35px; border-radius: 50%; font-size: 16px; cursor: pointer; color: var(--text-muted); }
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    display: flex; flex-direction: column; gap: 15px;
+}
+
+.cart-item {
+    display: flex; gap: 12px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+}
+.cart-item img { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; }
+.cart-item-info { flex: 1; }
+.cart-item-title { font-size: 13px; font-weight: 800; margin-bottom: 5px; padding-left: 20px;}
+.cart-item-price { font-size: 14px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+
+.quantity-control {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #f1f5f9; padding: 4px; border-radius: 8px;
+}
+.quantity-btn {
+    background: var(--surface); border: none; width: 24px; height: 24px;
+    border-radius: 6px; font-weight: bold; cursor: pointer; color: var(--text-main);
+}
+.quantity-control span { font-size: 13px; font-weight: 800; min-width: 15px; text-align: center; }
+
+.remove-item {
+    position: absolute; top: 0; left: 0;
+    background: none; border: none; color: #a0aec0; font-size: 14px; cursor: pointer;
+}
+.remove-item:hover { color: var(--danger); }
+
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    background: var(--bg-color);
+}
+.cart-total-row {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 16px; font-weight: 800; margin-bottom: 15px;
+}
+.cart-total-row span:last-child { color: var(--primary); font-size: 18px; font-weight: 900; }
+
+.btn-whatsapp {
+    width: 100%; background: #25D366; color: white; border: none;
+    padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 800;
+    display: flex; justify-content: center; align-items: center; gap: 8px;
+    cursor: pointer; transition: var(--transition);
+}
+.btn-whatsapp:hover { background: #1ebe57; }
+
+
+/* --- 6. النوافذ المنبثقة (Product Modal) --- */
+.product-modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px);
+    z-index: 1100; opacity: 0; visibility: hidden; transition: var(--transition);
+}
+.product-modal-overlay.active { opacity: 1; visibility: visible; }
+
+.product-modal {
+    position: fixed; top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: 100%; max-width: 400px;
+    background: var(--surface); border-radius: 24px;
+    z-index: 1200; overflow: hidden;
+    opacity: 0; visibility: hidden; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--shadow-lg);
+}
+.product-modal.active { transform: translate(-50%, -50%) scale(1); opacity: 1; visibility: visible; }
+
+.close-modal-btn {
+    position: absolute; top: 15px; right: 15px;
+    background: rgba(255, 255, 255, 0.9); border: none;
+    width: 35px; height: 35px; border-radius: 50%;
+    font-size: 16px; cursor: pointer; z-index: 10; box-shadow: var(--shadow-sm);
+}
+
+.modal-img-container img { width: 100%; height: 250px; object-fit: cover; background: #f8fafc; }
+
+.modal-product-details { padding: 20px; }
+.min-order-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #fffaf0; color: var(--warning);
+    padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; margin-top: 5px;
+}
+.modal-price-row {
+    display: flex; justify-content: space-between; align-items: center; margin-top: 15px;
+    padding-top: 15px; border-top: 1px dashed var(--border-color);
+}
+.modal-price-row .price-label { font-size: 14px; font-weight: 700; color: var(--text-muted); }
+.modal-price-row .price-value { font-size: 18px; font-weight: 900; color: var(--primary); }
+
+.modal-bottom-action {
+    padding: 15px 20px; background: var(--bg-color);
+    display: flex; gap: 15px; border-top: 1px solid var(--border-color);
+}
+.modal-qty-control {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface); padding: 5px; border-radius: 12px; border: 1px solid var(--border-color);
+}
+.modal-qty-control button {
+    background: #f1f5f9; border: none; width: 35px; height: 35px;
+    border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px;
+}
+.modal-qty-control span { font-size: 15px; font-weight: 800; min-width: 20px; text-align: center; }
+
+.modal-add-btn {
+    flex: 1; background: var(--primary); color: white; border: none;
+    border-radius: 12px; font-size: 14px; font-weight: 800; cursor: pointer;
+    display: flex; justify-content: center; align-items: center; gap: 8px; transition: var(--transition);
+}
+.modal-add-btn:hover { background: var(--primary-light); }
+
+/* --- 7. التنبيهات الذكية الطائرة (Toast Notifications) --- */
+.toast-box {
+    position: fixed; top: 20px; left: 50%;
+    transform: translateX(-50%) translateY(-20px);
+    background: #333; color: white;
+    padding: 12px 24px; border-radius: 30px;
+    font-size: 13px; font-weight: 700;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    z-index: 9999; display: flex; align-items: center; gap: 8px;
+    opacity: 0; visibility: hidden; transition: 0.3s ease-in-out;
+}
+.toast-box.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+.toast-success { background: var(--success); }
+.toast-error { background: var(--danger); }
+.toast-warning { background: var(--warning); }
+
+
+/* --- 8. التجاوب مع الشاشات الكبيرة (Desktop Adjustments) --- */
+@media (min-width: 992px) {
+    body { padding-bottom: 0; } /* إلغاء الـ padding السفلي في الكمبيوتر */
+    
+    .mobile-bottom-nav, .mobile-search-container {
+        display: none !important;
+    }
+    
+    .desktop-nav, .search-bar-desktop {
+        display: flex;
+    }
+
+    .products-scroll {
+        overflow-x: hidden; /* إخفاء السكرول في الكمبيوتر أو تغييره لـ grid */
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .product-card {
+        min-width: 220px;
+        max-width: 250px;
+    }
+    
+    .product-img {
+        height: 180px;
+    }
+}

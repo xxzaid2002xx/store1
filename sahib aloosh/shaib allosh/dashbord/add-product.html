@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إضافة منتج جديد | عطاريات صاحب علوش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- تأكد من استدعاء نفس ملف الستايل السابق -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- شاشة التحميل -->
+    <div id="startupLoader" class="startup-loader">
+        <div class="loader-content">
+            <div class="loader-icon-container">
+                <i class="fa-solid fa-mortar-pestle"></i>
+            </div>
+            <h2 id="loaderText">جاري الاتصال بالنظام...</h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- نظام الإشعارات الذكي (Toast) -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- الهيكل الرئيسي للوحة التحكم -->
+    <div class="dashboard-wrapper">
+        
+        <!-- الشريط الجانبي (Sidebar) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand-header">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="brand-title">
+                    <h1>صاحب علوش</h1>
+                    <span>لوحة الإدارة</span>
+                </div>
+                <button class="close-sidebar-mobile" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+             
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> لوحة القيادة</a>
+                <a href="orders.html" class="nav-item "><i class="fa-solid fa-cart-shopping"></i> إدارة الطلبات</a>
+                <a href="add-product.html" class="nav-item active"><i class="fa-solid fa-plus-square"></i> إضافة منتج</a>
+                <a href="categories.html" class="nav-item"><i class="fa-solid fa-folder-tree"></i> إدارة الأقسام</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-users"></i> إدارة العملاء</a>
+                <a href="financial-reports.html" class="nav-item"><i class="fa-solid fa-wallet"></i> التقارير المالية</a>
+                <a href="settings.html" class="nav-item "><i class="fa-solid fa-gear"></i> الإعدادات والصلاحيات</a>
+                <a href="notifications.html" class="nav-item"><i class="fa-regular fa-bell"></i> الإشعارات للبث</a>
+                <a href="banners.html" class="nav-item"><i class="fa-solid fa-images"></i> صور الواجهة والعروض</a>
+               
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../index.html" class="btn btn-outline" target="_blank">
+                    <i class="fa-solid fa-store"></i> زيارة المتجر
+                </a>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            
+            <!-- الشريط العلوي -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-welcome">
+                    <h2>قسم إضافة المنتجات <span>📦</span></h2>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <!-- قسم إضافة منتج (معزول وكامل) -->
+                <section id="add-product" class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fa-solid fa-circle-plus"></i> إدخال منتج جديد للمخزن</h2>
+                    </div>
+                    <div class="card premium-card">
+                        <form id="productForm">
+                            <div class="form-row">
+                                <div class="form-group half-width">
+                                    <label>اسم المنتج</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-solid fa-box"></i>
+                                        <input type="text" id="productName" placeholder="مثال: بابونج طبيعي مجفف" required>
+                                    </div>
+                                </div>
+                                <div class="form-group half-width">
+                                    <label>الصنف (القسم)</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-solid fa-layer-group"></i>
+                                        <select id="productCategory" required>
+                                            <option value="">جاري تحميل الأصناف...</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group half-width">
+                                    <label>السعر (د.ع)</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-solid fa-money-bill-wave"></i>
+                                        <input type="number" id="productPrice" placeholder="مثال: 3000" required>
+                                    </div>
+                                </div>
+                                <div class="form-group half-width">
+                                    <label>أقل عدد للطلب</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-solid fa-cubes"></i>
+                                        <input type="number" id="productMinOrder" placeholder="مثال: 6" required>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group half-width">
+                                    <label>وحدة البيع (نظام الوحدة)</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-solid fa-scale-balanced"></i>
+                                        <select id="productUnit" required>
+                                            <option value="قطعة">قطعة</option>
+                                            <option value="درزن">درزن</option>
+                                            <option value="كيلو">كيلو</option>
+                                            <option value="لتر">لتر</option>
+                                            <option value="سيت">سيت</option>
+                                            <option value="كارتون">كارتون</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group half-width">
+                                    <label>القسم الخاص (اختياري)</label>
+                                    <div class="input-icon-wrapper">
+                                        <i class="fa-solid fa-star"></i>
+                                        <select id="productSpecialSection">
+                                            <option value="">بدون قسم خاص (منتج عادي)</option>
+                                            <option value="قسم الأكثر مبيعاً">قسم الأكثر مبيعاً</option>
+                                            <option value="قسم العروض والخصومات">قسم العروض والخصومات</option>
+                                            <option value="قسم تحديثات الأسعار">قسم تحديثات الأسعار</option>
+                                            <option value="قسم وصل حديثاً">قسم وصل حديثاً</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>صورة المنتج</label>
+                                <div class="file-upload-wrapper">
+                                    <input type="file" id="productImage" accept="image/*" required>
+                                    <div class="upload-placeholder">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        <span>اضغط هنا لرفع صورة المنتج</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label>تفاصيل وفوائد المنتج</label>
+                                <textarea id="productDesc" rows="4" placeholder="اكتب تفاصيل المنتج هنا بشكل جذاب..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" id="addProductBtn" class="btn btn-primary btn-lg">
+                                <i class="fa-solid fa-rocket"></i> إضافة ونشر المنتج
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- كود الجافاسكريبت المخصص لهذه الصفحة فقط -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b",
+            measurementId: "G-Q3587VPJN5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // --- واجهة المستخدم والتنقل ---
+        window.showToast = function(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('menuToggle').addEventListener('click', () => sidebar.classList.add('active'));
+        document.getElementById('closeSidebar').addEventListener('click', () => sidebar.classList.remove('active'));
+
+        // --- فحص الاتصال ---
+        const loader = document.getElementById('startupLoader');
+        const loaderText = document.getElementById('loaderText');
+        async function checkDatabaseConnection() {
+            try {
+                await getDocs(collection(db, "categories"));
+                loaderText.textContent = "جاهز لإضافة المنتجات...";
+                loaderText.style.color = "#2C5F2D";
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 800);
+            } catch (error) {
+                loaderText.textContent = "فشل الاتصال! يرجى تحديث الصفحة.";
+                loaderText.style.color = "#E53E3E";
+                document.querySelector('.spinner').style.display = 'none';
+            }
+        }
+        checkDatabaseConnection();
+
+        // --- جلب الأصناف لوضعها في قائمة الاختيار ---
+        const productCategorySelect = document.getElementById('productCategory');
+        onSnapshot(query(collection(db, "categories"), orderBy("createdAt", "desc")), (snapshot) => {
+            productCategorySelect.innerHTML = '<option value="">اختر القسم...</option>';
+            snapshot.forEach((docSnap) => {
+                const cat = docSnap.data();
+                productCategorySelect.innerHTML += `<option value="${cat.name}">${cat.name}</option>`;
+            });
+        });
+
+        // --- دالة رفع الصورة ---
+        async function uploadFileToStorage(file, folderName) {
+            const storageRef = ref(storage, folderName + '/' + Date.now() + '_' + file.name);
+            await uploadBytes(storageRef, file);
+            return await getDownloadURL(storageRef);
+        }
+
+        // --- منطق حفظ المنتج في قاعدة البيانات ---
+        const productForm = document.getElementById('productForm');
+        const addProductBtn = document.getElementById('addProductBtn');
+
+        productForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('productName').value;
+            const category = document.getElementById('productCategory').value;
+            const price = document.getElementById('productPrice').value;
+            const minOrder = document.getElementById('productMinOrder').value;
+            const unit = document.getElementById('productUnit').value;
+            const specialSection = document.getElementById('productSpecialSection').value;
+            const desc = document.getElementById('productDesc').value;
+            const file = document.getElementById('productImage').files[0];
+
+            addProductBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الرفع والنشر...';
+            addProductBtn.disabled = true;
+
+            try {
+                const imageUrl = await uploadFileToStorage(file, 'products');
+                
+                await addDoc(collection(db, "products"), {
+                    name: name, 
+                    price: Number(price), 
+                    minOrder: Number(minOrder), 
+                    category: category, 
+                    desc: desc, 
+                    imageUrl: imageUrl,
+                    specialSection: specialSection,
+                    unit: unit,
+                    isAvailable: true, 
+                    createdAt: new Date()
+                });
+                
+                showToast('تمت إضافة المنتج بنجاح!', 'success');
+                productForm.reset();
+                document.querySelector('.upload-placeholder span').textContent = "اضغط هنا لرفع صورة المنتج";
+            } catch (error) {
+                showToast('حدث خطأ أثناء رفع المنتج!', 'error');
+                console.error(error);
+            } finally {
+                addProductBtn.innerHTML = '<i class="fa-solid fa-rocket"></i> إضافة ونشر المنتج';
+                addProductBtn.disabled = false;
+            }
+        });
+
+        // تغيير نص مستطيل الصورة عند اختيار ملف
+        document.getElementById('productImage').addEventListener('change', function(e) {
+            if(e.target.files[0]) {
+                document.querySelector('.upload-placeholder span').textContent = e.target.files[0].name;
+            }
+        });
+    </script>
+</body>
+</html>

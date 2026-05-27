@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إدارة الإشعارات | عطاريات صاحب علوش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- تنسيق مخصص لكروت الإشعارات في هذه الصفحة -->
+    <style>
+        .notifications-page-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* عرض كامل للإشعار لأنه نص طويل */
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .notif-card-pro {
+            background: var(--surface);
+            padding: 20px 25px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            gap: 20px;
+        }
+        .notif-card-pro:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+        .notif-content-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            flex: 1;
+        }
+        .notif-icon-box {
+            color: var(--primary);
+            font-size: 22px;
+            background: var(--primary-light);
+            min-width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+        .notif-text-content {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+        .notif-actions {
+            display: flex;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .btn-icon.warning {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .btn-icon.warning:hover {
+            background: var(--warning);
+            color: white;
+        }
+        /* لتنسيق الكتابة داخل مربع نص الإشعار */
+        textarea.full-width {
+            width: 100%;
+            resize: vertical;
+            min-height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- شاشة التحميل -->
+    <div id="startupLoader" class="startup-loader">
+        <div class="loader-content">
+            <div class="loader-icon-container">
+                <i class="fa-solid fa-bullhorn"></i>
+            </div>
+            <h2 id="loaderText">جاري تحميل نظام البث...</h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- نظام الإشعارات الذكي -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- نافذة تعديل الإشعار المنبثقة (Modal) -->
+    <div id="editNotifModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-pen"></i> تعديل نص الإشعار</h2>
+                <button type="button" class="close-modal-btn" onclick="closeEditNotifModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="editNotifForm" style="padding: 30px;">
+                <input type="hidden" id="editNotifId">
+                
+                <div class="form-group">
+                    <label>النص المحدث للإشعار</label>
+                    <textarea id="editNotifText" class="full-width" required placeholder="اكتب هنا التعديل الجديد..."></textarea>
+                </div>
+                
+                <div class="modal-actions" style="margin-top: 15px;">
+                    <button type="button" class="btn btn-danger" onclick="closeEditNotifModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="updateNotifBtn">حفظ ونشر التعديل <i class="fa-solid fa-check"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- الهيكل الرئيسي -->
+    <div class="dashboard-wrapper">
+        
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand-header">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="brand-title">
+                    <h1>صاحب علوش</h1>
+                    <span>لوحة الإدارة</span>
+                </div>
+                <button class="close-sidebar-mobile" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+             
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> لوحة القيادة</a>
+                <a href="orders.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i> إدارة الطلبات</a>
+                <a href="add-product.html" class="nav-item"><i class="fa-solid fa-plus-square"></i> إضافة منتج</a>
+                <a href="categories.html" class="nav-item"><i class="fa-solid fa-folder-tree"></i> إدارة الأقسام</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-users"></i> إدارة العملاء</a>
+                <a href="financial-reports.html" class="nav-item"><i class="fa-solid fa-wallet"></i> التقارير المالية</a>
+                <a href="settings.html" class="nav-item "><i class="fa-solid fa-gear"></i> الإعدادات والصلاحيات</a>
+                <a href="notifications.html" class="nav-item active"><i class="fa-regular fa-bell"></i> الإشعارات للبث</a>
+                <a href="banners.html" class="nav-item"><i class="fa-solid fa-images"></i> صور الواجهة والعروض</a>
+               
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="btn btn-outline" target="_blank">
+                    <i class="fa-solid fa-store"></i> زيارة المتجر
+                </a>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            
+            <!-- الشريط العلوي -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-welcome">
+                    <h2>قسم إدارة الإشعارات والبث المباشر <span>📢</span></h2>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fa-solid fa-satellite-dish"></i> بث إشعار للعملاء</h2>
+                        <p style="color: var(--text-muted); margin-top: 5px; font-weight: 500;">أرسل تنبيهات، عروض جديدة، أو رسائل ترحيبية لتظهر لعملائك فوراً.</p>
+                    </div>
+
+                    <!-- نموذج إضافة إشعار جديد -->
+                    <div class="card premium-card">
+                        <form id="notificationForm">
+                            <div class="form-group">
+                                <label>محتوى الإشعار</label>
+                                <textarea id="notificationText" class="full-width" placeholder="اكتب رسالتك لعملاء المتجر هنا..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg" id="sendNotificationBtn" style="width: 100%;">
+                                <i class="fa-solid fa-paper-plane"></i> إرسال الإشعار الآن
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="section-header" style="margin-top: 40px;">
+                        <h2 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> سجل الإشعارات السابقة</h2>
+                    </div>
+
+                    <!-- حاوية عرض الإشعارات (List/Grid) -->
+                    <div class="notifications-page-grid" id="notificationsGridContainer">
+                        <!-- سيتم جلب الإشعارات وعرضها هنا عبر الجافاسكريبت -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- الجافاسكريبت المخصص لصفحة إدارة الإشعارات -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, deleteDoc, updateDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b",
+            measurementId: "G-Q3587VPJN5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- واجهة المستخدم ---
+        window.showToast = function(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('menuToggle').addEventListener('click', () => sidebar.classList.add('active'));
+        document.getElementById('closeSidebar').addEventListener('click', () => sidebar.classList.remove('active'));
+
+        // --- فحص الاتصال ---
+        const loader = document.getElementById('startupLoader');
+        const loaderText = document.getElementById('loaderText');
+        async function checkDatabaseConnection() {
+            try {
+                // للتحقق من الاتصال نطلب الإشعارات بدلاً من الأقسام في هذه الصفحة
+                await getDocs(collection(db, "notifications"));
+                loaderText.textContent = "تم تجهيز نظام الإشعارات...";
+                loaderText.style.color = "#2C5F2D";
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 800);
+            } catch (error) {
+                loaderText.textContent = "فشل الاتصال! يرجى تحديث الصفحة.";
+                loaderText.style.color = "#E53E3E";
+                document.querySelector('.spinner').style.display = 'none';
+            }
+        }
+        checkDatabaseConnection();
+
+        // --- جلب وعرض الإشعارات بشكل لحظي ---
+        const notificationsGridContainer = document.getElementById('notificationsGridContainer');
+        let currentNotifications = {}; // حفظ الإشعارات محلياً لتسهيل عملية التعديل
+
+        onSnapshot(query(collection(db, "notifications"), orderBy("createdAt", "desc")), (snapshot) => {
+            notificationsGridContainer.innerHTML = ''; 
+            currentNotifications = {};
+            
+            if (snapshot.empty) {
+                notificationsGridContainer.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--text-muted); font-weight: 700; background: var(--surface); border-radius: 16px; border: 1px dashed var(--border-color);">
+                        <i class="fa-regular fa-bell-slash" style="font-size: 40px; margin-bottom: 15px; color: var(--border-color);"></i>
+                        <p>سجل الإشعارات فارغ. قم بإرسال أول إشعار لعملائك.</p>
+                    </div>`;
+                return;
+            }
+
+            snapshot.forEach((docSnap) => {
+                const notif = docSnap.data();
+                const id = docSnap.id;
+                currentNotifications[id] = notif.text; // حفظ النص للتعديل لاحقاً
+                
+                // تنظيف النص ليتناسب مع المعاينة في الكود (حماية من علامات الاقتباس)
+                const safeText = notif.text.replace(/'/g, "\\'").replace(/"/g, "&quot;");
+                
+                notificationsGridContainer.innerHTML += `
+                    <div class="notif-card-pro">
+                        <div class="notif-content-wrapper">
+                            <div class="notif-icon-box"><i class="fa-solid fa-bell"></i></div>
+                            <div class="notif-text-content">${notif.text}</div>
+                        </div>
+                        <div class="notif-actions">
+                            <button class="btn-icon warning" onclick="openEditNotifModal('${id}', '${safeText}')" title="تعديل الإشعار">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button class="btn-icon danger" onclick="deleteNotification('${id}')" title="حذف الإشعار">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>`;
+            });
+        });
+
+        // --- إرسال إشعار جديد ---
+        const notificationForm = document.getElementById('notificationForm');
+        
+        notificationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const text = document.getElementById('notificationText').value.trim();
+            if (!text) return;
+            
+            const btn = document.getElementById('sendNotificationBtn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...'; 
+            btn.disabled = true;
+            
+            try {
+                await addDoc(collection(db, "notifications"), { text: text, createdAt: new Date() });
+                notificationForm.reset();
+                showToast('تم إرسال الإشعار لعملائك بنجاح', 'success');
+            } catch (err) { 
+                showToast('حدث خطأ أثناء الإرسال!', 'error'); 
+            } finally { 
+                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> إرسال الإشعار الآن'; 
+                btn.disabled = false; 
+            }
+        });
+
+        // --- وظائف التعديل (Modal) ---
+        window.openEditNotifModal = (id, currentText) => {
+            document.getElementById('editNotifId').value = id;
+            document.getElementById('editNotifText').value = currentText;
+            document.getElementById('editNotifModal').classList.add('active');
+        };
+
+        window.closeEditNotifModal = () => {
+            document.getElementById('editNotifModal').classList.remove('active');
+            document.getElementById('editNotifForm').reset();
+        };
+
+        const editNotifForm = document.getElementById('editNotifForm');
+        editNotifForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editNotifId').value;
+            const newText = document.getElementById('editNotifText').value.trim();
+            const btn = document.getElementById('updateNotifBtn');
+
+            if (!newText) return;
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحديث...';
+            btn.disabled = true;
+
+            try {
+                await updateDoc(doc(db, "notifications", id), { text: newText });
+                closeEditNotifModal();
+                showToast('تم تحديث الإشعار بنجاح!', 'success');
+            } catch (error) {
+                showToast('حدث خطأ أثناء تعديل الإشعار!', 'error');
+            } finally {
+                btn.innerHTML = 'حفظ ونشر التعديل <i class="fa-solid fa-check"></i>';
+                btn.disabled = false;
+            }
+        });
+
+        // --- دالة الحذف ---
+        window.deleteNotification = async (id) => {
+            if (confirm("هل أنت متأكد من مسح هذا الإشعار؟ لن يظهر للعملاء بعد الآن.")) {
+                try {
+                    await deleteDoc(doc(db, "notifications", id));
+                    showToast('تم حذف الإشعار بنجاح', 'success');
+                } catch (error) {
+                    showToast('فشل في عملية الحذف!', 'error');
+                }
+            }
+        };
+    </script>
+</body>
+</html>

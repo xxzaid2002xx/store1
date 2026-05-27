@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>سجل الطلبات السابقة | صاحب علوش</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+            padding-bottom: 80px;
+        }
+
+        .history-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--text-main);
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .page-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        /* كروت الطلبات السابقة */
+        .history-card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            border: 1px solid var(--border-color);
+            transition: 0.3s;
+        }
+
+        .history-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            border-bottom: 1px dashed var(--border-color);
+            margin-bottom: 12px;
+        }
+
+        .order-id {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* باجات الحالات */
+        .status-badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-badge.completed {
+            background: #e6f4ea;
+            color: #137333;
+        }
+
+        .status-badge.canceled {
+            background: #fce8e6;
+            color: #c5221f;
+        }
+
+        .status-badge.other {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .history-card-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .order-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .order-date {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .order-items-count {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .order-price-box {
+            text-align: left;
+        }
+        
+        .price-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            display: block;
+            font-weight: 600;
+        }
+
+        .order-total-price {
+            font-size: 17px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+
+        /* تفاصيل المنتجات داخل الطلب (Accordion) */
+        .details-toggle-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 12px;
+            padding: 8px 0 0 0;
+            border-top: 1px solid #f1f5f9;
+            width: 100%;
+        }
+
+        .products-dropdown {
+            display: none;
+            margin-top: 12px;
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 12px;
+            border: 1px solid #f1f5f9;
+        }
+
+        .product-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid #edf2f7;
+            font-size: 13px;
+        }
+        .product-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .prod-name {
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .prod-qty {
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+
+        .prod-price {
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* شاشة فارغة */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--surface);
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 1px dashed var(--border-color);
+        }
+        .empty-state i {
+            font-size: 50px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+        .empty-state h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+        .empty-state p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+        
+        .btn-shop {
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-sparkles"></i></div>
+                <div class="brand-text">
+                    <h1>صاحب علوش</h1>
+                    <span>لتجارة الأعشاب والكوزمتك</span>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <main class="history-container">
+        
+        <div class="page-header">
+            <button class="back-btn" onclick="window.history.back()"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>سجل الطلبات السابقة</h2>
+        </div>
+
+        <div id="historyLoader" style="text-align: center; padding: 40px;">
+            <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: var(--primary);"></i>
+            <p style="margin-top: 15px; font-weight: 700;">جاري تحميل سجل الطلبات...</p>
+        </div>
+
+        <div id="historyWrapper">
+            </div>
+
+    </main>
+
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+        <a href="categories.html" class="nav-item"><i class="fa-solid fa-border-all"></i><span>الأقسام</span></a>
+        <a href="index.html?openCart=true" class="nav-item">
+            <i class="fa-solid fa-basket-shopping"></i><span>السلة</span>
+        </a>
+        <a href="favorites.html" class="nav-item"><i class="fa-solid fa-heart"></i><span>المفضلة</span></a>
+        <a href="account.html" class="nav-item active"><i class="fa-solid fa-user"></i><span>حسابي</span></a>
+    </nav>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // التحقق من تسجيل الدخول
+        const customer = JSON.parse(localStorage.getItem('sahib_alosh_customer'));
+        if (!customer || !customer.phone) {
+            window.location.href = "auth.html";
+        }
+
+        const historyWrapper = document.getElementById('historyWrapper');
+        const loader = document.getElementById('historyLoader');
+
+        // جلب جميع طلبات العميل
+        const q = query(collection(db, "orders"), where("customerPhone", "==", customer.phone));
+
+        onSnapshot(q, (snapshot) => {
+            loader.style.display = 'none';
+            historyWrapper.innerHTML = '';
+
+            const orders = [];
+            snapshot.forEach(doc => {
+                orders.push({ id: doc.id, ...doc.data() });
+            });
+
+            // ترتيب الطلبات (الأحدث أولاً)
+            orders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+
+            // فلترة الطلبات المنتهية (المكتملة والملغاة) بناءً على الحالات الموجودة في لوحتك
+            const pastOrders = orders.filter(o => {
+                const s = o.status || 'pending';
+                return s === 'completed' || s === 'canceled' || s === 'مكتمل وتم التسليم ✅' || s === 'ملغي ❌';
+            });
+
+            if (pastOrders.length === 0) {
+                historyWrapper.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <h3>سجل الطلبات فارغ</h3>
+                        <p>لا توجد لديك أي طلبات سابقة مكتملة أو ملغاة حتى الآن.</p>
+                        <button class="btn-shop" onclick="window.location.href='index.html'">ابدأ التسوق الآن</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // رسم الكروت للطلبات السابقة
+            pastOrders.forEach(order => {
+                const orderId = order.id.slice(-6).toUpperCase();
+                const totalPrice = (order.totalPrice || 0).toLocaleString();
+                const date = order.createdAt ? new Date(order.createdAt.toMillis()).toLocaleString('ar-IQ') : '--';
+                const itemsCount = order.items ? order.items.length : 0;
+                
+                // تحديد شكل باج الحالة
+                let statusBadgeHtml = '';
+                const currentStatus = order.status || 'pending';
+
+                if (currentStatus === 'completed' || currentStatus === 'مكتمل وتم التسليم ✅') {
+                    statusBadgeHtml = `<span class="status-badge completed"><i class="fa-solid fa-circle-check"></i> مكتمل</span>`;
+                } else if (currentStatus === 'canceled' || currentStatus === 'ملغي ❌') {
+                    statusBadgeHtml = `<span class="status-badge canceled"><i class="fa-solid fa-circle-xmark"></i> ملغي</span>`;
+                } else {
+                    statusBadgeHtml = `<span class="status-badge other">${currentStatus}</span>`;
+                }
+
+                // تجهيز قائمة المنتجات المشتراة لعرضها عند الطلب
+                let itemsListHtml = '';
+                if (order.items && Array.isArray(order.items)) {
+                    order.items.forEach(item => {
+                        const itemPrice = (item.price || 0).toLocaleString();
+                        const qty = item.qty || item.quantity || 1;
+                        itemsListHtml += `
+                            <div class="product-item-row">
+                                <div>
+                                    <span class="prod-name">${item.name || item.title || 'منتج'}</span>
+                                    <span class="prod-qty">× ${qty}</span>
+                                </div>
+                                <span class="prod-price">${itemPrice} د.ع</span>
+                            </div>
+                        `;
+                    });
+                } else {
+                    itemsListHtml = `<div style="text-align:center; color:var(--text-muted); font-size:12px;">لا تتوفر تفاصيل للمواد</div>`;
+                }
+
+                const cardHtml = `
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <span class="order-id">طلب #${orderId}</span>
+                            ${statusBadgeHtml}
+                        </div>
+                        <div class="history-card-body">
+                            <div class="order-meta">
+                                <span class="order-date"><i class="fa-solid fa-calendar-days"></i> ${date}</span>
+                                <span class="order-items-count"><i class="fa-solid fa-cubes"></i> عدد المواد: ${itemsCount}</span>
+                            </div>
+                            <div class="price-box">
+                                <span class="price-label">إجمالي المبلغ</span>
+                                <span class="order-total-price">${totalPrice} د.ع</span>
+                            </div>
+                        </div>
+                        
+                        <button class="details-toggle-btn" onclick="toggleOrderDetails(this)">
+                            <i class="fa-solid fa-chevron-down"></i> عرض المواد المشتراة
+                        </button>
+                        
+                        <div class="products-dropdown">
+                            ${itemsListHtml}
+                        </div>
+                    </div>
+                `;
+                historyWrapper.innerHTML += cardHtml;
+            });
+        });
+
+        // دالة التبديل لفتح وإغلاق قائمة المنتجات المنسدلة
+        window.toggleOrderDetails = (btn) => {
+            const dropdown = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            if (dropdown.style.display === 'block') {
+                dropdown.style.display = 'none';
+                icon.className = 'fa-solid fa-chevron-down';
+                btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> عرض المواد المشتراة`;
+            } else {
+                dropdown.style.display = 'block';
+                icon.className = 'fa-solid fa-chevron-up';
+                btn.innerHTML = `<i class="fa-solid fa-chevron-up"></i> إخفاء المواد المشتراة`;
+            }
+        };
+    </script>
+</body>
+</html>

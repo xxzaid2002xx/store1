@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تسجيل الدخول | عطاريات صاحب علوش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. المتغيرات والأساسيات
+        ========================================== */
+        :root {
+            --primary: #2C5F2D;       /* أخضر زيتي */
+            --primary-light: #97BC62; /* أخضر فاتح */
+            --accent: #D4A373;        /* لون خشبي/بهارات */
+            --bg-color: #F8F9FA;      /* خلفية الموقع */
+            --card-bg: #FFFFFF;       /* لون البطاقات */
+            --text-main: #2D3748;     /* النص الرئيسي */
+            --text-muted: #718096;    /* النص الثانوي */
+            --danger: #E53E3E;        /* لون التنبيهات */
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --border-radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* جعل الخلفية تغطي الشاشة بالكامل مع توسيط المحتوى */
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            /* إضافة خلفية نباتية باهتة (اختياري، تعطي جمالية للعطارة) */
+            background-image: radial-gradient(rgba(44, 95, 45, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* ==========================================
+           2. بطاقة تسجيل الدخول
+        ========================================== */
+        .login-card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(0,0,0,0.02);
+            text-align: center;
+            animation: fadeIn 0.5s ease-out;
+            margin: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* الهيدر واللوجو */
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .brand-icon {
+            background: var(--primary);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(44, 95, 45, 0.3);
+        }
+
+        .brand-title h1 {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+
+        .brand-title span {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .login-subtitle {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--text-main);
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 15px;
+        }
+
+        /* ==========================================
+           3. نموذج الإدخال (Form)
+        ========================================== */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: right;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px 40px 15px 15px; /* مساحة للأيقونة على اليمين */
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: 0.3s;
+            color: var(--text-main);
+        }
+
+        .form-group input:focus {
+            background-color: #fff;
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(44, 95, 45, 0.1);
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 15px;
+            bottom: 17px;
+            color: var(--text-muted);
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus + .input-icon {
+            color: var(--primary);
+        }
+
+        /* رسالة الخطأ (مخفية افتراضياً) */
+        .error-message {
+            display: none;
+            background: #fff5f5;
+            color: var(--danger);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border: 1px solid #fed7d7;
+            text-align: right;
+        }
+
+        /* زر تسجيل الدخول */
+        .btn-login {
+            background: var(--primary);
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-login:hover {
+            background: #214822;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(44, 95, 45, 0.3);
+        }
+
+        .btn-login:active {
+            transform: translateY(0);
+        }
+
+        /* زر الرجوع للمتجر */
+        .btn-back {
+            background: #f1f5f9;
+            color: var(--text-muted);
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-back:hover {
+            background: #e2e8f0;
+            color: var(--text-main);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <div class="brand-header">
+            <div class="brand-icon">
+                <i class="fa-solid fa-mortar-pestle"></i>
+            </div>
+            <div class="brand-title">
+                <h1>صاحب علوش</h1>
+                <span>للعطارة والأعشاب</span>
+            </div>
+        </div>
+
+        <div class="login-subtitle">تسجيل الدخول إلى لوحة التحكم</div>
+
+        <div class="error-message" id="errorMessage">
+            <i class="fa-solid fa-circle-exclamation"></i> اسم المستخدم أو كلمة المرور غير صحيحة.
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label>اسم المستخدم</label>
+                <input type="text" id="username" placeholder="أدخل اسم المستخدم" required autocomplete="off">
+                <i class="fa-solid fa-user input-icon"></i>
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور</label>
+                <input type="password" id="password" placeholder="أدخل كلمة المرور" required>
+                <i class="fa-solid fa-lock input-icon"></i>
+            </div>
+
+            <button type="submit" class="btn-login" id="loginBtn">
+                تسجيل الدخول <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            
+            <a href="../index.html" class="btn-back">
+                <i class="fa-solid fa-house"></i> العودة للمتجر
+            </a>
+        </form>
+    </div>
+
+   <script>
+        const loginForm = document.getElementById('loginForm');
+        const errorMessage = document.getElementById('errorMessage');
+        const loginBtn = document.getElementById('loginBtn');
+
+        loginForm.addEventListener('submit', function (e) {
+            e.preventDefault(); // منع إعادة تحميل الصفحة
+
+            const userVal = document.getElementById('username').value.trim();
+            const passVal = document.getElementById('password').value.trim();
+
+            // 1. تغيير شكل الزر لإعطاء إحساس بالتحميل
+            loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
+            loginBtn.disabled = true;
+
+            // 2. محاكاة تأخير بسيط (لتبدو كأنها تتصل بالسيرفر)
+            setTimeout(() => {
+                if (userVal === 'admin' && passVal === 'admin') {
+                    // --- حالة النجاح ---
+                    errorMessage.style.display = 'none';
+                    
+                    // تغيير لون وشكل الزر للنجاح
+                    loginBtn.style.background = '#97BC62';
+                    loginBtn.innerHTML = '<i class="fa-solid fa-check"></i> تم الدخول بنجاح';
+                    
+                    // الانتقال لصفحة لوحة التحكم
+                    setTimeout(() => {
+                        // تعديل المسار هنا: إذا كانوا في نفس الفولدر نكتب اسم الملف فقط
+                        window.location.href = 'index.html'; 
+                    }, 500);
+
+                } else {
+                    // --- حالة الفشل ---
+                    errorMessage.style.display = 'block';
+                    loginBtn.innerHTML = 'تسجيل الدخول <i class="fa-solid fa-arrow-left"></i>';
+                    loginBtn.disabled = false;
+                }
+            }, 600);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عناوين التوصيل | صاحب علوش</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2C5F2D;
+            --primary-light: #97BC62;
+            --accent: #D4A373;
+            --bg-color: #f1f5f9;
+            --surface: #FFFFFF;
+            --text-main: #2D3748;
+            --text-muted: #718096;
+            --border-color: #EDF2F7;
+            --danger: #E53E3E;
+            --success: #38A169;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding-bottom: 40px;
+        }
+
+        .app-header {
+            background: var(--surface);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .app-header .back-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            width: 40px; height: 40px; border-radius: 50%;
+            transition: 0.2s;
+        }
+        .app-header .back-btn:hover { background: var(--bg-color); }
+
+        .app-header h1 {
+            font-size: 18px; font-weight: 800; margin: 0;
+            flex: 1; text-align: center; margin-left: 40px;
+        }
+
+        .settings-container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        /* ----- تصميم كروت العناوين (Address Cards) ----- */
+        .address-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            position: relative;
+            transition: 0.3s;
+        }
+        .address-card.default-address {
+            border-color: var(--primary);
+            background: #f8fcf8;
+        }
+        
+        .default-badge {
+            position: absolute;
+            top: 15px; left: 15px; /* RTL */
+            background: var(--primary);
+            color: white;
+            font-size: 11px; font-weight: 800;
+            padding: 4px 10px; border-radius: 20px;
+            display: flex; align-items: center; gap: 4px;
+        }
+
+        .address-header {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 10px;
+        }
+        .address-header i {
+            font-size: 20px; color: var(--primary);
+            background: #edf5ea; padding: 10px; border-radius: 12px;
+        }
+        .address-header h3 { margin: 0; font-size: 16px; font-weight: 800; color: var(--text-main); }
+        
+        .address-details {
+            font-size: 14px; color: var(--text-muted);
+            line-height: 1.6; margin-bottom: 15px; font-weight: 500;
+        }
+
+        .address-actions {
+            display: flex; gap: 10px;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 15px;
+        }
+        .btn-action {
+            flex: 1; background: var(--bg-color); border: none;
+            padding: 8px; border-radius: 10px; font-size: 13px; font-weight: 700;
+            color: var(--text-main); cursor: pointer; transition: 0.2s;
+            display: flex; justify-content: center; align-items: center; gap: 6px;
+        }
+        .btn-action:hover { background: #e2e8f0; }
+        .btn-action.delete { color: var(--danger); background: #fff5f5; }
+        .btn-action.delete:hover { background: #fee2e2; }
+        .btn-action.set-default { color: var(--primary); background: #f0fdf4; }
+
+        /* ----- نموذج إضافة/تعديل العنوان ----- */
+        .form-section {
+            background: var(--surface);
+            border-radius: 20px; padding: 25px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            display: none; /* مخفي افتراضياً */
+        }
+        .form-title { font-size: 18px; font-weight: 800; margin: 0 0 20px 0; text-align: center; }
+
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; color: var(--text-main); }
+        .input-wrapper { position: relative; }
+        .input-wrapper i { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 16px; }
+        .input-wrapper.textarea-wrapper i { top: 25px; }
+
+        .form-control {
+            width: 100%; padding: 14px 45px 14px 15px;
+            border: 1.5px solid var(--border-color); border-radius: 12px;
+            font-family: inherit; font-size: 15px; box-sizing: border-box; outline: none;
+            transition: 0.2s; background: #FCFDFE; color: var(--text-main); font-weight: 600;
+        }
+        textarea.form-control { resize: vertical; min-height: 100px; line-height: 1.5; }
+        .form-control:focus { border-color: var(--primary); background: var(--surface); box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.08); }
+        select.form-control { appearance: none; cursor: pointer; }
+
+        .btn-save {
+            width: 100%; background: var(--primary); color: white; border: none;
+            padding: 15px; border-radius: 14px; font-size: 16px; font-weight: 800;
+            cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .btn-save:hover { background: #204621; }
+        
+        .btn-cancel {
+            width: 100%; background: white; color: var(--text-muted); border: 2px solid var(--border-color);
+            padding: 13px; border-radius: 14px; font-size: 15px; font-weight: 800;
+            cursor: pointer; transition: 0.3s; margin-top: 10px;
+        }
+        .btn-cancel:hover { background: var(--bg-color); color: var(--text-main); }
+
+        .btn-add-new {
+            width: 100%; background: #e2e8f0; color: var(--text-main); border: 2px dashed #cbd5e1;
+            padding: 15px; border-radius: 16px; font-size: 16px; font-weight: 800;
+            cursor: pointer; transition: 0.3s; display: flex; justify-content: center; align-items: center; gap: 10px;
+            margin-top: 10px;
+        }
+        .btn-add-new:hover { background: #cbd5e1; border-color: #94a3b8; }
+
+        /* Toast */
+        .toast-box {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-20px);
+            background: #333; color: white; padding: 12px 24px; border-radius: 30px;
+            font-size: 13px; font-weight: 700; box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 9999; display: flex; align-items: center; gap: 8px; opacity: 0; visibility: hidden; transition: 0.3s;
+        }
+        .toast-box.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .toast-success { background: var(--success); }
+        .toast-error { background: var(--danger); }
+    </style>
+</head>
+<body>
+
+    <div id="authToast" class="toast-box"></div>
+
+    <header class="app-header">
+        <button class="back-btn" onclick="window.history.back()">
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <h1>عناوين التوصيل</h1>
+    </header>
+
+    <main class="settings-container">
+        
+        <div id="addressesListView">
+            <div id="addressesListContainer" style="margin-bottom: 20px;">
+                <div style="text-align:center; padding: 30px;"><i class="fa-solid fa-spinner fa-spin fa-2x" style="color:var(--primary)"></i></div>
+            </div>
+            
+            <button class="btn-add-new" onclick="window.openAddressForm()">
+                <i class="fa-solid fa-plus"></i> إضافة عنوان جديد
+            </button>
+        </div>
+
+        <div id="addressFormView" class="form-section">
+            <h2 class="form-title" id="formTitle">إضافة عنوان جديد</h2>
+            <form id="addressForm" onsubmit="window.handleSaveAddress(event)">
+                
+                <input type="hidden" id="editIndex" value="-1">
+
+                <div class="form-group">
+                    <label>المحافظة</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-city"></i>
+                        <select id="custCity" class="form-control" required>
+                            <option value="" disabled selected>اختر المحافظة...</option>
+                            <option value="بغداد">بغداد</option>
+                            <option value="البصرة">البصرة</option>
+                            <option value="نينوى">نينوى</option>
+                            <option value="أربيل">أربيل</option>
+                            <option value="النجف">النجف</option>
+                            <option value="كربلاء">كربلاء</option>
+                            <option value="بابل">بابل</option>
+                            <option value="ذي قار">ذي قار</option>
+                            <option value="ميسان">ميسان</option>
+                            <option value="واسط">واسط</option>
+                            <option value="المثنى">المثنى</option>
+                            <option value="الديوانية">الديوانية</option>
+                            <option value="الأنبار">الأنبار</option>
+                            <option value="صلاح الدين">صلاح الدين</option>
+                            <option value="كركوك">كركوك</option>
+                            <option value="ديالى">ديالى</option>
+                            <option value="السليمانية">السليمانية</option>
+                            <option value="دهوك">دهوك</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>المنطقة والحي (إجباري)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <input type="text" id="custArea" class="form-control" placeholder="مثال: الكرادة، شارع 62، محلة..." required minlength="3">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>أقرب نقطة دالة (إجباري)</label>
+                    <div class="input-wrapper textarea-wrapper">
+                        <i class="fa-solid fa-map-pin"></i>
+                        <textarea id="custLandmark" class="form-control" placeholder="مثال: بالقرب من مدرسة دجلة، أو مقابل صيدلية..." required minlength="3"></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-save" id="saveBtn">
+                    حفظ العنوان <i class="fa-solid fa-check"></i>
+                </button>
+                <button type="button" class="btn-cancel" onclick="window.closeAddressForm()">
+                    إلغاء الرجوع
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.showToast = (message, type = 'success') => {
+            const toast = document.getElementById('authToast');
+            toast.textContent = message;
+            toast.className = `toast-box show ${type === 'success' ? 'toast-success' : 'toast-error'}`;
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        };
+
+        const currentCustomer = JSON.parse(localStorage.getItem('sahib_alosh_customer'));
+        let docIdToUpdate = null;
+        let savedAddresses = []; // مصفوفة العناوين المتعددة
+
+        if (!currentCustomer || !currentCustomer.phone) {
+            window.location.href = 'auth.html';
+        } else {
+            fetchCustomerAddresses();
+        }
+
+        async function fetchCustomerAddresses() {
+            try {
+                const q = query(collection(db, "customers"), where("phone", "==", currentCustomer.phone));
+                const snapshot = await getDocs(q);
+                
+                if (!snapshot.empty) {
+                    const custDoc = snapshot.docs[0];
+                    docIdToUpdate = custDoc.id;
+                    const data = custDoc.data();
+                    
+                    // إذا كان لدى العميل مصفوفة عناوين سابقة (النظام الجديد)
+                    if (data.addresses && Array.isArray(data.addresses)) {
+                        savedAddresses = data.addresses;
+                    } else {
+                        // التوافق مع النظام القديم: تحويل العنوان القديم إلى أول عنصر في المصفوفة
+                        let legacyCity = data.city || "";
+                        let legacyArea = data.area || "";
+                        let legacyLandmark = data.landmark || "";
+
+                        // تفكيك العنوان المدمج القديم إذا وُجد
+                        if (data.address && !data.city && !data.area) {
+                            const cities = ["بغداد", "البصرة", "نينوى", "أربيل", "النجف", "كربلاء", "بابل", "ذي قار", "ميسان", "واسط", "المثنى", "الديوانية", "الأنبار", "صلاح الدين", "كركوك", "ديالى", "السليمانية", "دهوك"];
+                            for (let c of cities) { if (data.address.includes(c)) { legacyCity = c; break; } }
+                            legacyArea = data.address.replace(legacyCity, '').replace(/^[،\s-]+/, '').trim();
+                            
+                            const landmarkKeywords = ["أقرب نقطة دالة:", "أقرب نقطة دالة", "نقطة دالة:", "نقطة دالة", "- (دالة:", "دالة:", "(دالة:"];
+                            for (let keyword of landmarkKeywords) {
+                                if (legacyArea.includes(keyword)) {
+                                    let parts = legacyArea.split(keyword);
+                                    legacyArea = parts[0].replace(/[،\s-]+$/, '').trim();
+                                    legacyLandmark = parts[1].replace(/[)\s]+$/, '').trim();
+                                    break;
+                                }
+                            }
+                        }
+
+                        if(legacyCity || legacyArea) {
+                            savedAddresses.push({
+                                city: legacyCity || 'بغداد',
+                                area: legacyArea || 'عنوان غير مكتمل',
+                                landmark: legacyLandmark || 'لا توجد'
+                            });
+                        }
+                    }
+                    renderAddressesList();
+                }
+            } catch (error) {
+                console.error("Error fetching addresses:", error);
+            }
+        }
+
+        // رسم كروت العناوين على الشاشة
+        function renderAddressesList() {
+            const container = document.getElementById('addressesListContainer');
+            
+            if (savedAddresses.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px; background: white; border-radius: 16px; border: 1px dashed #cbd5e1;">
+                        <i class="fa-solid fa-map-location-dot" style="font-size: 40px; color: #cbd5e1; margin-bottom: 10px;"></i>
+                        <h3 style="font-size: 16px; font-weight: 800; margin:0;">لا توجد عناوين محفوظة</h3>
+                        <p style="font-size: 13px; color: var(--text-muted);">قم بإضافة عنوان التوصيل الخاص بك الآن لتسهيل طلباتك القادمة.</p>
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            savedAddresses.forEach((addr, index) => {
+                const isDefault = index === 0; // أول عنوان هو الافتراضي دائماً
+                const defaultBadge = isDefault ? `<div class="default-badge"><i class="fa-solid fa-star"></i> العنوان الافتراضي</div>` : '';
+                const cardClass = isDefault ? 'address-card default-address' : 'address-card';
+
+                // أزرار التحكم
+                let setAsDefaultBtn = '';
+                if (!isDefault) {
+                    setAsDefaultBtn = `<button class="btn-action set-default" onclick="window.setDefaultAddress(${index})"><i class="fa-solid fa-check"></i> تعيين كافتراضي</button>`;
+                }
+
+                html += `
+                    <div class="${cardClass}">
+                        ${defaultBadge}
+                        <div class="address-header">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <h3>${addr.city}</h3>
+                        </div>
+                        <div class="address-details">
+                            <strong>المنطقة:</strong> ${addr.area} <br>
+                            <strong>أقرب نقطة دالة:</strong> ${addr.landmark}
+                        </div>
+                        <div class="address-actions">
+                            <button class="btn-action" onclick="window.editAddress(${index})"><i class="fa-solid fa-pen"></i> تعديل</button>
+                            ${setAsDefaultBtn}
+                            ${savedAddresses.length > 1 ? `<button class="btn-action delete" onclick="window.deleteAddress(${index})"><i class="fa-solid fa-trash"></i> حذف</button>` : ''}
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        // --- دوال التحكم في النوافذ (View Navigation) ---
+        window.openAddressForm = () => {
+            document.getElementById('formTitle').textContent = "إضافة عنوان جديد";
+            document.getElementById('editIndex').value = "-1"; // إشارة لإضافة جديد
+            document.getElementById('addressForm').reset();
+            
+            document.getElementById('addressesListView').style.display = 'none';
+            document.getElementById('addressFormView').style.display = 'block';
+        };
+
+        window.closeAddressForm = () => {
+            document.getElementById('addressFormView').style.display = 'none';
+            document.getElementById('addressesListView').style.display = 'block';
+        };
+
+        window.editAddress = (index) => {
+            const addr = savedAddresses[index];
+            document.getElementById('formTitle').textContent = "تعديل العنوان";
+            document.getElementById('editIndex').value = index;
+            
+            document.getElementById('custCity').value = addr.city;
+            document.getElementById('custArea').value = addr.area;
+            document.getElementById('custLandmark').value = addr.landmark;
+
+            document.getElementById('addressesListView').style.display = 'none';
+            document.getElementById('addressFormView').style.display = 'block';
+        };
+
+        window.deleteAddress = async (index) => {
+            if (confirm("هل أنت متأكد من حذف هذا العنوان؟")) {
+                savedAddresses.splice(index, 1);
+                await updateDatabase();
+                window.showToast("تم حذف العنوان بنجاح.");
+                renderAddressesList();
+            }
+        };
+
+        window.setDefaultAddress = async (index) => {
+            // سحب العنوان من مكانه ووضعه في البداية (index 0) ليكون الافتراضي
+            const selectedAddress = savedAddresses.splice(index, 1)[0];
+            savedAddresses.unshift(selectedAddress);
+            
+            await updateDatabase();
+            window.showToast("تم تعيين العنوان كافتراضي.", "success");
+            renderAddressesList();
+        };
+
+        // --- حفظ/تحديث العنوان (الإرسال) ---
+        window.handleSaveAddress = async (e) => {
+            e.preventDefault();
+
+            if (!docIdToUpdate) {
+                window.showToast("خطأ في الاتصال بالخادم!", "error"); return;
+            }
+
+            const city = document.getElementById('custCity').value;
+            const area = document.getElementById('custArea').value.trim();
+            const landmark = document.getElementById('custLandmark').value.trim();
+            const editIndex = parseInt(document.getElementById('editIndex').value);
+            const saveBtn = document.getElementById('saveBtn');
+
+            const newAddressObj = { city, area, landmark };
+
+            if (editIndex > -1) {
+                // وضع التعديل
+                savedAddresses[editIndex] = newAddressObj;
+            } else {
+                // وضع الإضافة
+                savedAddresses.push(newAddressObj);
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+
+            try {
+                await updateDatabase();
+                
+                window.showToast("تم حفظ العنوان بنجاح!", "success");
+                window.closeAddressForm();
+                renderAddressesList();
+
+            } catch (error) {
+                console.error(error);
+                window.showToast("فشلت عملية الحفظ!", "error");
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = 'حفظ العنوان <i class="fa-solid fa-check"></i>';
+            }
+        };
+
+        // دالة مساعدة لتحديث قاعدة البيانات والتخزين المحلي
+        async function updateDatabase() {
+            // نجهز العنوان الافتراضي (أول واحد في المصفوفة) ليكون العنوان المرجعي في النظام القديم وسلة التسوق
+            let flatAddressString = "";
+            let defCity = "", defArea = "", defLandmark = "";
+
+            if (savedAddresses.length > 0) {
+                const defAddr = savedAddresses[0];
+                defCity = defAddr.city; defArea = defAddr.area; defLandmark = defAddr.landmark;
+                flatAddressString = `${defCity} - ${defArea}` + (defLandmark ? ` - (دالة: ${defLandmark})` : '');
+            }
+
+            // التحديث في الفايربيس
+            await updateDoc(doc(db, "customers", docIdToUpdate), {
+                addresses: savedAddresses,           // النظام الجديد المتقدم
+                address: flatAddressString,          // للحفاظ على التوافق مع صفحة الطلبات (orders.html)
+                city: defCity, area: defArea, landmark: defLandmark
+            });
+
+            // تحديث LocalStorage ليقرأ منه كود سلة التسوق عند إتمام الطلب
+            const updatedCustomerData = { ...currentCustomer, address: flatAddressString };
+            localStorage.setItem('sahib_alosh_customer', JSON.stringify(updatedCustomerData));
+        }
+
+    </script>
+</body>
+</html>

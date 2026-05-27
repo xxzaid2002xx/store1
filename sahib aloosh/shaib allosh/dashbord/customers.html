@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إدارة العملاء | عطاريات صاحب علوش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+        .customers-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: right;
+        }
+        .customers-table th, .customers-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .customers-table th {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .customers-table tbody tr:hover {
+            background-color: #f9fafb;
+        }
+        .customers-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .status-active { background: #d1fae5; color: #059669; }
+        .status-blocked { background: #fee2e2; color: #dc2626; }
+        .action-btns {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        /* بطاقات إحصائيات العملاء السريعة */
+        .customers-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .c-stat-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .c-stat-icon {
+            width: 50px; height: 50px;
+            border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 22px;
+        }
+        .c-stat-info h4 { margin: 0; font-size: 14px; color: var(--text-muted); }
+        .c-stat-info p { margin: 5px 0 0; font-size: 24px; font-weight: 800; color: var(--text-main); }
+    </style>
+</head>
+
+<body>
+    <div id="startupLoader" class="startup-loader">
+        <div class="loader-content">
+            <div class="loader-icon-container">
+                <i class="fa-solid fa-users"></i>
+            </div>
+            <h2 id="loaderText">جاري تحميل بيانات العملاء...</h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar" id="sidebar">
+            <div class="brand-header">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="brand-title">
+                    <h1>صاحب علوش</h1>
+                    <span>لوحة الإدارة</span>
+                </div>
+                <button class="close-sidebar-mobile" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+               
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> لوحة القيادة</a>
+                <a href="orders.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i> إدارة الطلبات</a>
+                <a href="add-product.html" class="nav-item"><i class="fa-solid fa-plus-square"></i> إضافة منتج</a>
+                <a href="categories.html" class="nav-item"><i class="fa-solid fa-folder-tree"></i> إدارة الأقسام</a>
+                <a href="customers.html" class="nav-item active"><i class="fa-solid fa-users"></i> إدارة العملاء</a>
+                <a href="financial-reports.html" class="nav-item"><i class="fa-solid fa-wallet"></i> التقارير المالية</a>
+                <a href="settings.html" class="nav-item "><i class="fa-solid fa-gear"></i> الإعدادات والصلاحيات</a>
+                <a href="notifications.html" class="nav-item"><i class="fa-regular fa-bell"></i> الإشعارات للبث</a>
+                <a href="banners.html" class="nav-item"><i class="fa-solid fa-images"></i> صور الواجهة والعروض</a>
+               
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="btn btn-outline" target="_blank">
+                    <i class="fa-solid fa-store"></i> زيارة المتجر
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-welcome">
+                    <h2>إدارة العملاء <span>👥</span></h2>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <div class="customers-stats">
+                    <div class="c-stat-card">
+                        <div class="c-stat-icon" style="background: #e0f2fe; color: #0284c7;"><i class="fa-solid fa-users"></i></div>
+                        <div class="c-stat-info">
+                            <h4>إجمالي العملاء</h4>
+                            <p id="totalCustomers">0</p>
+                        </div>
+                    </div>
+                    <div class="c-stat-card">
+                        <div class="c-stat-icon" style="background: #d1fae5; color: #059669;"><i class="fa-solid fa-user-check"></i></div>
+                        <div class="c-stat-info">
+                            <h4>عملاء نشطين</h4>
+                            <p id="activeCustomers">0</p>
+                        </div>
+                    </div>
+                    <div class="c-stat-card">
+                        <div class="c-stat-icon" style="background: #fee2e2; color: #dc2626;"><i class="fa-solid fa-user-lock"></i></div>
+                        <div class="c-stat-info">
+                            <h4>حسابات محظورة</h4>
+                            <p id="blockedCustomers">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="section">
+                    <div class="section-header d-flex-between">
+                        <h2 class="section-title"><i class="fa-solid fa-address-book"></i> قائمة المسجلين بالمتجر</h2>
+                        <div class="search-container">
+                            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                            <input type="text" id="searchCustomer" class="search-input" placeholder="ابحث بالاسم أو رقم الهاتف...">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="customers-table">
+                            <thead>
+                                <tr>
+                                    <th>الاسم الكامل</th>
+                                    <th>رقم الهاتف</th>
+                                    <th>العنوان</th>
+                                    <th>تاريخ التسجيل</th>
+                                    <th>حالة الحساب</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customersList">
+                                </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy, doc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b",
+            measurementId: "G-Q3587VPJN5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- وظائف الواجهة ---
+        window.showToast = function(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('menuToggle').addEventListener('click', () => sidebar.classList.add('active'));
+        document.getElementById('closeSidebar').addEventListener('click', () => sidebar.classList.remove('active'));
+
+        // إخفاء التحميل
+        setTimeout(() => {
+            document.getElementById('startupLoader').classList.add('hidden');
+        }, 1000);
+
+        // --- جلب وإدارة بيانات العملاء ---
+        const customersList = document.getElementById('customersList');
+        let globalCustomers = [];
+
+        // نفترض أن مجموعة العملاء في فايربيس اسمها "users" أو "customers" - قمت باستخدام "customers"
+        onSnapshot(query(collection(db, "customers"), orderBy("createdAt", "desc")), (snapshot) => {
+            globalCustomers = [];
+            customersList.innerHTML = '';
+            
+            let activeCount = 0;
+            let blockedCount = 0;
+
+            snapshot.forEach((docSnap) => {
+                const customer = docSnap.data();
+                const id = docSnap.id;
+                customer.id = id;
+                globalCustomers.push(customer);
+
+                // حساب الإحصائيات
+                const isBlocked = customer.isBlocked || false;
+                if (isBlocked) blockedCount++;
+                else activeCount++;
+
+                const statusBadge = isBlocked 
+                    ? `<span class="status-badge status-blocked"><i class="fa-solid fa-lock"></i> محظور</span>`
+                    : `<span class="status-badge status-active"><i class="fa-solid fa-check"></i> نشط</span>`;
+                
+                const blockActionText = isBlocked ? '<i class="fa-solid fa-unlock"></i> فك الحظر' : '<i class="fa-solid fa-ban"></i> حظر';
+                const blockActionClass = isBlocked ? 'btn-primary' : 'btn-warning';
+
+                // تنسيق التاريخ إذا كان موجوداً
+                let joinDate = "غير محدد";
+                if (customer.createdAt) {
+                    const dateObj = customer.createdAt.toDate ? customer.createdAt.toDate() : new Date(customer.createdAt);
+                    joinDate = dateObj.toLocaleDateString('ar-IQ');
+                }
+
+                customersList.innerHTML += `
+                    <tr class="customer-row" data-name="${(customer.name || '').toLowerCase()}" data-phone="${customer.phone || ''}">
+                        <td><strong>${customer.name || 'مستخدم بدون اسم'}</strong></td>
+                        <td dir="ltr" style="text-align: right;">${customer.phone || '---'}</td>
+                        <td>${customer.address || 'لم يتم تحديد عنوان'}</td>
+                        <td>${joinDate}</td>
+                        <td>${statusBadge}</td>
+                        <td>
+                            <div class="action-btns">
+                                <button class="btn btn-sm ${blockActionClass}" onclick="toggleBlock('${id}', ${isBlocked})">
+                                    ${blockActionText}
+                                </button>
+                                <button class="btn btn-sm btn-danger" onclick="deleteCustomer('${id}')">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            // تحديث الإحصائيات في الواجهة
+            document.getElementById('totalCustomers').innerText = globalCustomers.length;
+            document.getElementById('activeCustomers').innerText = activeCount;
+            document.getElementById('blockedCustomers').innerText = blockedCount;
+            
+            // إعادة تطبيق البحث إن وجد
+            filterCustomers();
+        });
+
+        // --- وظيفة البحث ---
+        const searchInput = document.getElementById('searchCustomer');
+        searchInput.addEventListener('input', filterCustomers);
+
+        function filterCustomers() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const rows = document.querySelectorAll('.customer-row');
+            
+            rows.forEach(row => {
+                const name = row.dataset.name;
+                const phone = row.dataset.phone;
+                if (name.includes(searchTerm) || phone.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        // --- إجراءات الحظر والحذف ---
+        window.toggleBlock = async (id, currentBlockStatus) => {
+            try {
+                await updateDoc(doc(db, "customers", id), { isBlocked: !currentBlockStatus });
+                showToast(currentBlockStatus ? 'تم فك الحظر عن العميل بنجاح' : 'تم حظر العميل بنجاح', 'success');
+            } catch (error) {
+                showToast('حدث خطأ أثناء تحديث حالة العميل', 'error');
+            }
+        };
+
+        window.deleteCustomer = async (id) => {
+            if (confirm("هل أنت متأكد من حذف هذا العميل نهائياً؟ لا يمكن التراجع عن هذا الإجراء.")) {
+                try {
+                    await deleteDoc(doc(db, "customers", id));
+                    showToast('تم حذف العميل بنجاح', 'success');
+                } catch (error) {
+                    showToast('حدث خطأ أثناء الحذف', 'error');
+                }
+            }
+        };
+    </script>
+</body>
+</html>

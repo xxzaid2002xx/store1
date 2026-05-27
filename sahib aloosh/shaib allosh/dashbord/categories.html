@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إدارة الأقسام | عطاريات صاحب علوش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- تنسيق مخصص لشبكة الأقسام وأزرار الإجراءات -->
+    <style>
+        .categories-page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .category-card-pro {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .category-card-pro:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+        .category-card-pro span {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .category-card-pro i.icon-folder {
+            color: var(--primary);
+            font-size: 20px;
+            background: var(--primary-light);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+        }
+        .category-actions {
+            display: flex;
+            gap: 10px;
+        }
+        /* تنسيق زر التعديل الأصفر */
+        .btn-icon.warning {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .btn-icon.warning:hover {
+            background: var(--warning);
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- شاشة التحميل -->
+    <div id="startupLoader" class="startup-loader">
+        <div class="loader-content">
+            <div class="loader-icon-container">
+                <i class="fa-solid fa-folder-tree"></i>
+            </div>
+            <h2 id="loaderText">جاري تحميل الأقسام...</h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- نظام الإشعارات الذكي -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- نافذة تعديل القسم المنبثقة (Modal) -->
+    <div id="editCategoryModal" class="modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-pen"></i> تعديل اسم القسم</h2>
+                <button type="button" class="close-modal-btn" onclick="closeEditCategoryModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="editCategoryForm" style="padding: 30px;">
+                <input type="hidden" id="editCategoryId">
+                
+                <div class="form-group">
+                    <label>الاسم الجديد للقسم</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <input type="text" id="editCategoryName" required>
+                    </div>
+                </div>
+                
+                <div class="modal-actions" style="margin-top: 15px;">
+                    <button type="button" class="btn btn-danger" onclick="closeEditCategoryModal()">إلغاء</button>
+                    <button type="submit" class="btn btn-primary" id="updateCategoryBtn">حفظ التعديلات <i class="fa-solid fa-check"></i></button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- الهيكل الرئيسي -->
+    <div class="dashboard-wrapper">
+        
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand-header">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="brand-title">
+                    <h1>صاحب علوش</h1>
+                    <span>لوحة الإدارة</span>
+                </div>
+                <button class="close-sidebar-mobile" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+             
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> لوحة القيادة</a>
+                <a href="orders.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i> إدارة الطلبات</a>
+                <a href="add-product.html" class="nav-item"><i class="fa-solid fa-plus-square"></i> إضافة منتج</a>
+                <a href="categories.html" class="nav-item active"><i class="fa-solid fa-folder-tree"></i> إدارة الأقسام</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-users"></i> إدارة العملاء</a>
+                <a href="financial-reports.html" class="nav-item"><i class="fa-solid fa-wallet"></i> التقارير المالية</a>
+                <a href="settings.html" class="nav-item "><i class="fa-solid fa-gear"></i> الإعدادات والصلاحيات</a>
+                <a href="notifications.html" class="nav-item"><i class="fa-regular fa-bell"></i> الإشعارات للبث</a>
+                <a href="banners.html" class="nav-item"><i class="fa-solid fa-images"></i> صور الواجهة والعروض</a>
+               
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="btn btn-outline" target="_blank">
+                    <i class="fa-solid fa-store"></i> زيارة المتجر
+                </a>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            
+            <!-- الشريط العلوي -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-welcome">
+                    <h2>قسم إدارة وتصنيف الأقسام <span>🗂️</span></h2>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fa-solid fa-folder-open"></i> الأقسام المتوفرة</h2>
+                        <p style="color: var(--text-muted); margin-top: 5px; font-weight: 500;">أضف، عدّل، واحذف أقسام متجرك لسهولة وصول العملاء للمنتجات.</p>
+                    </div>
+
+                    <!-- نموذج إضافة قسم جديد (منسق بكامل العرض) -->
+                    <div class="card premium-card">
+                        <form id="categoryForm">
+                            <div class="form-group">
+                                <label>اسم القسم الجديد</label>
+                                <div class="input-icon-wrapper">
+                                    <i class="fa-solid fa-tag"></i>
+                                    <input type="text" id="categoryInput" placeholder="مثال: زيوت طبيعية، أعشاب مجففة، بهارات..." required style="width: 100%;">
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg" id="addCategoryBtn" style="width: 100%;">
+                                <i class="fa-solid fa-plus"></i> إنشاء وإضافة القسم
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- حاوية عرض الأقسام (Grid) -->
+                    <div class="categories-page-grid" id="categoriesGridContainer">
+                        <!-- سيتم جلب وعرض كروت الأقسام هنا عبر الجافاسكريبت -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- الجافاسكريبت المخصص لصفحة إدارة الأقسام -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, deleteDoc, updateDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b",
+            measurementId: "G-Q3587VPJN5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- واجهة المستخدم ---
+        window.showToast = function(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('menuToggle').addEventListener('click', () => sidebar.classList.add('active'));
+        document.getElementById('closeSidebar').addEventListener('click', () => sidebar.classList.remove('active'));
+
+        // --- فحص الاتصال ---
+        const loader = document.getElementById('startupLoader');
+        const loaderText = document.getElementById('loaderText');
+        async function checkDatabaseConnection() {
+            try {
+                await getDocs(collection(db, "categories"));
+                loaderText.textContent = "تم تجهيز إدارة الأقسام...";
+                loaderText.style.color = "#2C5F2D";
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 800);
+            } catch (error) {
+                loaderText.textContent = "فشل الاتصال! يرجى تحديث الصفحة.";
+                loaderText.style.color = "#E53E3E";
+                document.querySelector('.spinner').style.display = 'none';
+            }
+        }
+        checkDatabaseConnection();
+
+        // --- جلب وعرض الأقسام بشكل لحظي ---
+        const categoriesGridContainer = document.getElementById('categoriesGridContainer');
+
+        onSnapshot(query(collection(db, "categories"), orderBy("createdAt", "desc")), (snapshot) => {
+            categoriesGridContainer.innerHTML = ''; 
+            
+            if (snapshot.empty) {
+                categoriesGridContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted); font-weight: 700;">
+                        <i class="fa-solid fa-folder-open" style="font-size: 40px; margin-bottom: 15px; color: var(--border-color);"></i>
+                        <p>لا توجد أقسام حالياً. قم بإنشاء القسم الأول من الأعلى.</p>
+                    </div>`;
+                return;
+            }
+
+            snapshot.forEach((docSnap) => {
+                const cat = docSnap.data();
+                const id = docSnap.id;
+                
+                categoriesGridContainer.innerHTML += `
+                    <div class="category-card-pro">
+                        <span>
+                            <i class="fa-solid fa-layer-group icon-folder"></i> 
+                            ${cat.name}
+                        </span>
+                        <div class="category-actions">
+                            <button class="btn-icon warning" onclick="openEditCategoryModal('${id}', '${cat.name}')" title="تعديل اسم القسم">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                            <button class="btn-icon danger" onclick="deleteCategory('${id}')" title="حذف هذا القسم بالكامل">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>`;
+            });
+        });
+
+        // --- إضافة قسم جديد ---
+        const categoryForm = document.getElementById('categoryForm');
+        
+        categoryForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const val = document.getElementById('categoryInput').value.trim();
+            if (!val) return;
+            
+            const btn = document.getElementById('addCategoryBtn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإنشاء...'; 
+            btn.disabled = true;
+            
+            try {
+                await addDoc(collection(db, "categories"), { name: val, createdAt: new Date() });
+                categoryForm.reset();
+                showToast('تم إضافة القسم بنجاح', 'success');
+            } catch (err) { 
+                showToast('حدث خطأ أثناء الإضافة!', 'error'); 
+            } finally { 
+                btn.innerHTML = '<i class="fa-solid fa-plus"></i> إنشاء وإضافة القسم'; 
+                btn.disabled = false; 
+            }
+        });
+
+        // --- وظائف التعديل (Modal) ---
+        window.openEditCategoryModal = (id, currentName) => {
+            document.getElementById('editCategoryId').value = id;
+            document.getElementById('editCategoryName').value = currentName;
+            document.getElementById('editCategoryModal').classList.add('active');
+        };
+
+        window.closeEditCategoryModal = () => {
+            document.getElementById('editCategoryModal').classList.remove('active');
+            document.getElementById('editCategoryForm').reset();
+        };
+
+        const editCategoryForm = document.getElementById('editCategoryForm');
+        editCategoryForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('editCategoryId').value;
+            const newName = document.getElementById('editCategoryName').value.trim();
+            const btn = document.getElementById('updateCategoryBtn');
+
+            if (!newName) return;
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحديث...';
+            btn.disabled = true;
+
+            try {
+                await updateDoc(doc(db, "categories", id), { name: newName });
+                closeEditCategoryModal();
+                showToast('تم تعديل اسم القسم بنجاح!', 'success');
+            } catch (error) {
+                showToast('حدث خطأ أثناء التعديل!', 'error');
+            } finally {
+                btn.innerHTML = 'حفظ التعديلات <i class="fa-solid fa-check"></i>';
+                btn.disabled = false;
+            }
+        });
+
+        // --- دالة الحذف ---
+        window.deleteCategory = async (id) => {
+            if (confirm("تحذير: هل أنت متأكد من حذف هذا القسم نهائياً؟")) {
+                try {
+                    await deleteDoc(doc(db, "categories", id));
+                    showToast('تم حذف القسم بنجاح', 'success');
+                } catch (error) {
+                    showToast('فشل في عملية الحذف!', 'error');
+                }
+            }
+        };
+    </script>
+</body>
+</html>

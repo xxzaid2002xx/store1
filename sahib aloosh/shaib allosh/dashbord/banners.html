@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إدارة عروض الواجهة | عطاريات صاحب علوش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- تنسيق مخصص لشبكة البنرات في هذه الصفحة -->
+    <style>
+        .instructions-box {
+            background: linear-gradient(135deg, var(--primary-light) 0%, #ffffff 100%);
+            border: 1px solid var(--primary);
+            border-right: 5px solid var(--primary);
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-sm);
+        }
+        .instructions-box h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .instructions-box p {
+            color: var(--text-main);
+            line-height: 1.8;
+            font-size: 15px;
+            font-weight: 500;
+            margin: 0;
+        }
+        .banners-page-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+        .banner-card-pro {
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+        .banner-card-pro:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+        .banner-image-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        .banner-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .banner-card-pro:hover .banner-image-container img {
+            transform: scale(1.05);
+        }
+        .banner-actions {
+            padding: 15px;
+            background: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+        }
+        .banner-actions button {
+            width: 100%;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- شاشة التحميل -->
+    <div id="startupLoader" class="startup-loader">
+        <div class="loader-content">
+            <div class="loader-icon-container">
+                <i class="fa-solid fa-images"></i>
+            </div>
+            <h2 id="loaderText">جاري تحميل واجهة العروض...</h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <!-- نظام الإشعارات الذكي -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- الهيكل الرئيسي -->
+    <div class="dashboard-wrapper">
+        
+        <!-- الشريط الجانبي -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand-header">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="brand-title">
+                    <h1>صاحب علوش</h1>
+                    <span>لوحة الإدارة</span>
+                </div>
+                <button class="close-sidebar-mobile" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+             
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> لوحة القيادة</a>
+                <a href="orders.html" class="nav-item"><i class="fa-solid fa-cart-shopping"></i> إدارة الطلبات</a>
+                <a href="add-product.html" class="nav-item"><i class="fa-solid fa-plus-square"></i> إضافة منتج</a>
+                <a href="categories.html" class="nav-item"><i class="fa-solid fa-folder-tree"></i> إدارة الأقسام</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-users"></i> إدارة العملاء</a>
+                <a href="financial-reports.html" class="nav-item"><i class="fa-solid fa-wallet"></i> التقارير المالية</a>
+                <a href="settings.html" class="nav-item "><i class="fa-solid fa-gear"></i> الإعدادات والصلاحيات</a>
+                <a href="notifications.html" class="nav-item"><i class="fa-regular fa-bell"></i> الإشعارات للبث</a>
+                <a href="banners.html" class="nav-item active"><i class="fa-solid fa-images"></i> صور الواجهة والعروض</a>
+               
+            </nav>
+            <div class="sidebar-footer">
+                <a href="../index.html" class="btn btn-outline" target="_blank">
+                    <i class="fa-solid fa-store"></i> زيارة المتجر
+                </a>
+            </div>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="main-content">
+            
+            <!-- الشريط العلوي -->
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-welcome">
+                    <h2>إدارة البنرات والصور الرئيسية <span>🖼️</span></h2>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <!-- صندوق التعليمات الجمالي -->
+                <div class="instructions-box">
+                    <h3><i class="fa-solid fa-lightbulb"></i> دليلك لاستخدام هذا القسم:</h3>
+                    <p>
+                        هذا القسم مخصص للصور الإعلانية الكبيرة (البنرات) التي تتصدر الواجهة الرئيسية لمتجرك وتكون أول ما يراه العميل. 
+                        <br>
+                        <strong>نصيحة ذهبية:</strong> استخدم هذه المساحة لرفع صور جذابة تحتوي على <b>عروض ترحيبية</b>، <b>خصومات موسمية</b>، أو <b>إعلانات لمنتجات حصرية</b>. 
+                        يمكنك إضافة صور جديدة باستمرار وحذف الصور القديمة لتجديد دماء المتجر وكسر الملل البصري لدى عملائك الدائمين.
+                    </p>
+                </div>
+
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fa-solid fa-cloud-arrow-up"></i> إضافة عرض جديد للواجهة</h2>
+                    </div>
+
+                    <!-- نموذج رفع بانر جديد -->
+                    <div class="card premium-card">
+                        <form id="offerForm">
+                            <div class="form-group">
+                                <label>اختر صورة العرض (يفضل أن تكون صورة عرضية عالية الدقة)</label>
+                                <div class="file-upload-wrapper" style="height: 150px;">
+                                    <input type="file" id="offerImage" accept="image/*" required>
+                                    <div class="upload-placeholder">
+                                        <i class="fa-solid fa-image" style="font-size: 40px; margin-bottom: 10px;"></i>
+                                        <span>اضغط هنا لاختيار صورة العرض الترحيبي</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg" id="addOfferBtn" style="width: 100%;">
+                                <i class="fa-solid fa-rocket"></i> رفع العرض ونشره في الواجهة
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="section-header" style="margin-top: 40px;">
+                        <h2 class="section-title"><i class="fa-solid fa-photo-film"></i> العروض والبنرات الفعالة حالياً</h2>
+                    </div>
+
+                    <!-- حاوية عرض البنرات (Grid) -->
+                    <div class="banners-page-grid" id="offersListContainer">
+                        <!-- سيتم جلب البنرات وعرضها هنا عبر الجافاسكريبت -->
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- الجافاسكريبت المخصص لصفحة إدارة العروض والبنرات -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, doc, deleteDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-storage.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b",
+            measurementId: "G-Q3587VPJN5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const storage = getStorage(app);
+
+        // --- واجهة المستخدم ---
+        window.showToast = function(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('menuToggle').addEventListener('click', () => sidebar.classList.add('active'));
+        document.getElementById('closeSidebar').addEventListener('click', () => sidebar.classList.remove('active'));
+
+        // --- فحص الاتصال ---
+        const loader = document.getElementById('startupLoader');
+        const loaderText = document.getElementById('loaderText');
+        async function checkDatabaseConnection() {
+            try {
+                // للتحقق من الاتصال
+                await getDocs(collection(db, "offers"));
+                loaderText.textContent = "جاهز لإدارة العروض...";
+                loaderText.style.color = "#2C5F2D";
+                setTimeout(() => {
+                    loader.classList.add('hidden');
+                }, 800);
+            } catch (error) {
+                loaderText.textContent = "فشل الاتصال! يرجى تحديث الصفحة.";
+                loaderText.style.color = "#E53E3E";
+                document.querySelector('.spinner').style.display = 'none';
+            }
+        }
+        checkDatabaseConnection();
+
+        // --- تحديث نص حقل رفع الصورة عند الاختيار ---
+        document.getElementById('offerImage').addEventListener('change', function(e) {
+            if(e.target.files[0]) {
+                document.querySelector('.upload-placeholder span').textContent = "تم اختيار: " + e.target.files[0].name;
+            }
+        });
+
+        // --- رفع وإضافة عرض جديد ---
+        async function uploadFileToStorage(file, folderName) {
+            const storageRef = ref(storage, folderName + '/' + Date.now() + '_' + file.name);
+            await uploadBytes(storageRef, file);
+            return await getDownloadURL(storageRef);
+        }
+
+        const offerForm = document.getElementById('offerForm');
+        const addOfferBtn = document.getElementById('addOfferBtn');
+        const offersListContainer = document.getElementById('offersListContainer');
+
+        offerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const file = document.getElementById('offerImage').files[0];
+            if (!file) {
+                showToast("يرجى اختيار صورة أولاً!", "error");
+                return;
+            }
+
+            addOfferBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري رفع الصورة...'; 
+            addOfferBtn.disabled = true;
+            
+            try {
+                const imageUrl = await uploadFileToStorage(file, 'offers');
+                await addDoc(collection(db, "offers"), { imageUrl: imageUrl, createdAt: new Date() });
+                
+                offerForm.reset();
+                document.querySelector('.upload-placeholder span').textContent = "اضغط هنا لاختيار صورة العرض الترحيبي";
+                showToast("تم نشر العرض في واجهة المتجر بنجاح!", "success");
+            } catch (error) {
+                showToast("حدث خطأ أثناء رفع البانر!", "error");
+            } finally {
+                addOfferBtn.innerHTML = '<i class="fa-solid fa-rocket"></i> رفع العرض ونشره في الواجهة';
+                addOfferBtn.disabled = false;
+            }
+        });
+
+        // --- جلب وعرض البنرات الفعالة بشكل لحظي ---
+        onSnapshot(query(collection(db, "offers"), orderBy("createdAt", "desc")), (snapshot) => {
+            offersListContainer.innerHTML = ''; 
+            
+            if (snapshot.empty) {
+                offersListContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: var(--surface); border-radius: 16px; border: 1px dashed var(--border-color);">
+                        <i class="fa-regular fa-image" style="font-size: 40px; margin-bottom: 15px; color: var(--border-color);"></i>
+                        <p style="color: var(--text-muted); font-weight: 700;">الواجهة فارغة حالياً. قم برفع أول عرض ترحيبي لعملائك من الأعلى.</p>
+                    </div>`;
+                return;
+            }
+
+            snapshot.forEach((docSnap) => {
+                const offer = docSnap.data();
+                const id = docSnap.id;
+                
+                offersListContainer.innerHTML += `
+                    <div class="banner-card-pro">
+                        <div class="banner-image-container">
+                            <img src="${offer.imageUrl}" alt="عرض يومي">
+                        </div>
+                        <div class="banner-actions">
+                            <button class="btn btn-danger" onclick="deleteOffer('${id}')">
+                                <i class="fa-solid fa-trash"></i> إزالة العرض
+                            </button>
+                        </div>
+                    </div>`;
+            });
+        });
+
+        // --- دالة حذف البانر ---
+        window.deleteOffer = async (id) => {
+            if (confirm("هل أنت متأكد من إزالة هذا العرض؟ سيختفي فوراً من واجهة المتجر.")) {
+                try {
+                    await deleteDoc(doc(db, "offers", id));
+                    showToast("تم سحب العرض من الواجهة", "success");
+                } catch (error) {
+                    showToast("فشل في مسح العرض!", "error");
+                }
+            }
+        };
+    </script>
+</body>
+</html>

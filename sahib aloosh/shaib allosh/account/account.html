@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>حسابي | صاحب علوش لتجارة الاعشاب والكوزمتك</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="index.css">
+    
+    <style>
+        :root {
+            --primary: #2C5F2D;
+            --primary-light: #97BC62;
+            --accent: #D4A373;
+            --bg-color: #F8F9FA;
+            --surface: #FFFFFF;
+            --text-main: #2D3748;
+            --text-muted: #718096;
+            --border-color: #EDF2F7;
+            --danger: #E53E3E;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f1f5f9; 
+            color: var(--text-main);
+            margin: 0;
+            padding-bottom: 80px !important; /* إجبار ترك مساحة للشريط السفلي دائماً */
+        }
+
+        .account-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* ========================================================
+        إجبار ظهور شكل الموبايل على شاشات الكمبيوتر (Desktop)
+        ========================================================
+        */
+        @media (min-width: 992px) {
+            .mobile-bottom-nav {
+                display: flex !important; /* إجبار ظهور الشريط السفلي في الكمبيوتر */
+            }
+            .desktop-nav, .search-bar-desktop {
+                display: none !important; /* إخفاء قوائم الكمبيوتر العلوية إن وجدت */
+            }
+        }
+
+        /* ترويسة الحساب (شكل التطبيقات) */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--surface);
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .avatar-box {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 10px rgba(44, 95, 45, 0.2);
+            flex-shrink: 0;
+        }
+
+        .profile-info { flex: 1; }
+        .profile-info h2 { margin: 0 0 4px 0; font-size: 18px; font-weight: 800; color: var(--text-main); }
+        .profile-info p { margin: 0; font-size: 14px; color: var(--text-muted); font-weight: 500; direction: ltr; text-align: right;}
+
+        /* قائمة الأزرار (Menu Group) */
+        .menu-group {
+            background: var(--surface);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            margin-bottom: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-main);
+            transition: background 0.2s ease;
+            cursor: pointer;
+            width: 100%;
+            box-sizing: border-box;
+            background: none;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+            font-family: inherit;
+        }
+        
+        .menu-item:last-child { border-bottom: none; }
+        .menu-item:hover { background: #f8fafc; }
+
+        .menu-item-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .menu-icon {
+            width: 24px;
+            font-size: 20px;
+            text-align: center;
+            color: var(--primary);
+        }
+
+        .arrow-icon {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* تخصيص زر تسجيل الخروج */
+        .logout-btn { color: var(--danger); }
+        .logout-btn .menu-icon { color: var(--danger); }
+
+        /* تخصيص زر لوحة الإدارة */
+        #adminMenuLink { background: #1e293b; color: white; border-bottom: none; }
+        #adminMenuLink:hover { background: #0f172a; }
+        #adminMenuLink .menu-icon { color: #facc15; }
+        #adminMenuLink .arrow-icon { color: #475569; }
+
+        /* صندوق الزائر */
+        .no-auth-box {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            margin-top: 50px;
+        }
+        .no-auth-box i { font-size: 50px; color: var(--accent); margin-bottom: 15px; }
+        .no-auth-box h2 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+        .no-auth-box p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+        .btn-login-redirect {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-sparkles"></i></div>
+                <div class="brand-text">
+                    <h1>صاحب علوش</h1>
+                    <span>لتجارة الأعشاب والكوزمتك</span>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <main class="account-container">
+        
+        <div id="authProfileSection" style="display: none;">
+            
+            <div class="profile-header">
+                <div class="avatar-box">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <div class="profile-info">
+                    <h2 id="userProfileName">جاري التحميل...</h2>
+                    <p id="userProfilePhone">07XXXXXXXX</p>
+                </div>
+            </div>
+
+            <div class="menu-group">
+                
+                <a href="../dashbord/index.html" class="menu-item" id="adminMenuLink" style="display: none;">
+                    <div class="menu-item-content">
+                        <i class="fa-solid fa-shield-halved menu-icon"></i>
+                        <span>دخول لوحة تحكم الإدارة</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                </a>
+
+                <a href="account-settings.html" class="menu-item">
+                    <div class="menu-item-content">
+                        <i class="fa-solid fa-user-pen menu-icon"></i>
+                        <span>إعدادات حسابي</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                </a>
+
+                <a href="my-address.html" class="menu-item">
+                    <div class="menu-item-content">
+                        <i class="fa-solid fa-location-dot menu-icon"></i>
+                        <span>عناوين التوصيل</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                </a>
+            </div>
+
+            <div class="menu-group">
+                <a href="track-orders.html" class="menu-item">
+                    <div class="menu-item-content">
+                        <i class="fa-solid fa-box-open menu-icon" style="color: #0284c7;"></i>
+                        <span>متابعة طلباتي الحالية</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                </a>
+
+                <a href="order-history.html" class="menu-item">
+                    <div class="menu-item-content">
+                        <i class="fa-solid fa-clock-rotate-left menu-icon"></i>
+                        <span>سجل الطلبات السابقة</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                </a>
+
+                <a href="favorites.html" class="menu-item">
+                    <div class="menu-item-content">
+                        <i class="fa-solid fa-heart menu-icon" style="color: var(--danger);"></i>
+                        <span>المنتجات المفضلة</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-left arrow-icon"></i>
+                </a>
+            </div>
+
+            <div class="menu-group">
+                <button class="menu-item logout-btn" onclick="window.handleLogout()">
+                    <div class="menu-item-content">
+                        <i class="fa-solid fa-arrow-right-from-bracket menu-icon"></i>
+                        <span>تسجيل الخروج من الحساب</span>
+                    </div>
+                </button>
+            </div>
+
+        </div>
+
+        <div id="noAuthSection" class="no-auth-box" style="display: none;">
+            <i class="fa-solid fa-user-lock"></i>
+            <h2>مرحباً بك في متجر صاحب علوش</h2>
+            <p>يرجى تسجيل الدخول أو إنشاء حساب جديد لتتمكن من الوصول لإعداداتك ومتابعة طلباتك.</p>
+            <button class="btn-login-redirect" onclick="window.location.href='auth.html'">
+                تسجيل الدخول الآن <i class="fa-solid fa-arrow-left"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <nav class="mobile-bottom-nav">
+        <a href="../index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+        <a href="../categories.html" class="nav-item"><i class="fa-solid fa-border-all"></i><span>الأقسام</span></a>
+        <a href="../index.html?openCart=true" class="nav-item">
+            <i class="fa-solid fa-basket-shopping"></i><span>السلة</span>
+        </a>
+        <a href="../favorites.html" class="nav-item"><i class="fa-solid fa-heart"></i><span>المفضلة</span></a>
+        <a href="../shaib allosh/account/account.html" class="nav-item active"><i class="fa-solid fa-user"></i><span>حسابي</span></a>
+    </nav>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // التحقق من تسجيل الدخول من التخزين المحلي
+        const currentCustomer = JSON.parse(localStorage.getItem('sahib_alosh_customer'));
+
+        if (!currentCustomer || !currentCustomer.phone) {
+            // العميل غير مسجل
+            document.getElementById('noAuthSection').style.display = 'block';
+            document.getElementById('authProfileSection').style.display = 'none';
+        } else {
+            // العميل مسجل
+            document.getElementById('noAuthSection').style.display = 'none';
+            document.getElementById('authProfileSection').style.display = 'block';
+            
+            // تعبئة البيانات بالترويسة
+            document.getElementById('userProfileName').textContent = currentCustomer.name;
+            document.getElementById('userProfilePhone').textContent = currentCustomer.phone;
+
+            // فحص الصلاحيات الإدارية من جدول (staff) لإظهار زر الداشبورد
+            const checkAdminAccess = async () => {
+                try {
+                    const qStaff = query(collection(db, "staff"), where("phone", "==", currentCustomer.phone));
+                    const staffSnap = await getDocs(qStaff);
+                    
+                    if (!staffSnap.empty) {
+                        // الرقم مسجل كموظف أو أدمن، إظهار زر لوحة التحكم
+                        document.getElementById('adminMenuLink').style.display = 'flex';
+                    }
+                } catch (e) {
+                    console.error("خطأ في جلب الصلاحيات: ", e);
+                }
+            };
+            
+            checkAdminAccess();
+        }
+
+        // دالة تسجيل الخروج
+        window.handleLogout = () => {
+            if(confirm("هل أنت متأكد من رغبتك في تسجيل الخروج من حسابك؟")) {
+                localStorage.removeItem('sahib_alosh_customer');
+                window.location.reload(); // إعادة التحميل لإظهار شاشة القفل
+            }
+        };
+    </script>
+</body>
+</html>

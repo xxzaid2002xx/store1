@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إدارة الطلبات | عطاريات صاحب علوش</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* شريط فلترة الطلبات (Tabs) */
+        .order-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+        }
+        .order-tab {
+            padding: 10px 24px;
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            border-radius: 30px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+        .order-tab:hover { background: var(--bg-color); }
+        .order-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(44, 95, 45, 0.2);
+        }
+
+        /* كروت الطلبات */
+        .orders-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        .order-card-pro {
+            background: var(--surface);
+            padding: 20px 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .order-card-pro:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary);
+        }
+        
+        /* معلومات الطلب داخل الكرت */
+        .order-main-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .order-icon-box {
+            width: 55px; height: 55px;
+            border-radius: 14px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 24px;
+            background: var(--bg-color);
+            color: var(--text-muted);
+        }
+        .order-details-text h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+        .order-details-text p {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin: 0;
+        }
+        .order-price {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        /* شارات الحالة (Badges) */
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-pending { background: #fef3c7; color: #d97706; }
+        .status-processing { background: #e0f2fe; color: #0284c7; }
+        .status-delivering { background: #fce7f3; color: #0369a1; }
+        .status-completed { background: #dcfce7; color: #15803d; }
+        .status-canceled { background: #fee2e2; color: #b91c1c; }
+        .status-قيد { background: #fef3c7; color: #d97706; } /* توافق مع عربي */
+
+        /* تنسيق جدول الفاتورة في المودال */
+        .receipt-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        .receipt-table th, .receipt-table td {
+            padding: 12px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .receipt-table th {
+            background: var(--bg-color);
+            font-weight: 800;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+        .receipt-table td { font-weight: 600; font-size: 14px; color: var(--text-main); }
+        .receipt-total {
+            display: flex; justify-content: space-between;
+            padding: 15px; background: var(--primary-light);
+            border-radius: 12px; font-weight: 900; font-size: 18px;
+            color: var(--primary-dark);
+        }
+        
+        .customer-info-box {
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        .customer-info-box p { margin: 5px 0; font-weight: 600; font-size: 14px; }
+        .customer-info-box i { color: var(--primary); width: 20px; }
+
+        /* تنسيقات الطباعة */
+        @media print {
+            body * { visibility: hidden; }
+            #orderModal, #orderModal * { visibility: visible; }
+            #orderModal { position: absolute; left: 0; top: 0; width: 100%; background: white; box-shadow: none;}
+            .close-modal-btn, .modal-actions, .print-hide { display: none !important; }
+            .modal-content { box-shadow: none; border: none; width: 100%; transform: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="startupLoader" class="startup-loader">
+        <div class="loader-content">
+            <div class="loader-icon-container">
+                <i class="fa-solid fa-cart-shopping"></i>
+            </div>
+            <h2 id="loaderText">جاري تحميل الطلبات...</h2>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content" style="max-width: 700px; max-height: 95vh;">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-file-invoice"></i> تفاصيل الطلب <span id="modalOrderId" style="color: var(--text-muted); font-size: 14px;"></span></h2>
+                <div>
+                    <button type="button" class="btn btn-outline print-hide" onclick="window.print()" style="padding: 8px 15px; margin-left: 10px; width: auto;"><i class="fa-solid fa-print"></i> طباعة</button>
+                    <button type="button" class="close-modal-btn print-hide" onclick="closeOrderModal()"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div style="padding: 25px; overflow-y: auto;">
+                
+                <div class="customer-info-box">
+                    <p><i class="fa-solid fa-user"></i> اسم العميل: <span id="modalCustomerName">--</span></p>
+                    <p><i class="fa-solid fa-phone"></i> رقم الهاتف: <span id="modalCustomerPhone" dir="ltr">--</span></p>
+                    <p><i class="fa-solid fa-location-dot"></i> العنوان: <span id="modalCustomerAddress">--</span></p>
+                    <p><i class="fa-solid fa-calendar-days"></i> تاريخ الطلب: <span id="modalOrderDate">--</span></p>
+                    <p><i class="fa-solid fa-comment-dots"></i> ملاحظات العميل: <span id="modalOrderNotes" style="color:var(--danger)">--</span></p>
+                </div>
+
+                <table class="receipt-table">
+                    <thead>
+                        <tr>
+                            <th>المنتج</th>
+                            <th>الكمية</th>
+                            <th>السعر</th>
+                            <th>المجموع</th>
+                        </tr>
+                    </thead>
+                    <tbody id="modalOrderItems">
+                        </tbody>
+                </table>
+
+                <div class="receipt-total">
+                    <span>المبلغ الإجمالي المطلـوب:</span>
+                    <span id="modalTotalAmount">0 د.ع</span>
+                </div>
+
+                <div class="form-group print-hide" style="margin-top: 25px;">
+                    <label><i class="fa-solid fa-truck-fast"></i> تحديث حالة الطلب</label>
+                    <div class="input-icon-wrapper">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <select id="modalOrderStatus" style="font-weight: 800;">
+                            <option value="قيد الانتظار">قيد المراجعة والانتظار ⏳</option>
+                            <option value="processing">قيد التجهيز بالمخزن 📦</option>
+                            <option value="delivering">مع المندوب (في الطريق) 🚚</option>
+                            <option value="completed">مكتمل وتم التسليم ✅</option>
+                            <option value="canceled">ملغي ❌</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="modal-actions print-hide" style="margin-top: 15px;">
+                    <button type="button" class="btn btn-danger" onclick="closeOrderModal()">إغلاق</button>
+                    <button type="button" class="btn btn-primary" id="saveOrderStatusBtn" onclick="updateOrderStatus()">حفظ الحالة الجديدة <i class="fa-solid fa-check"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        
+        <aside class="sidebar" id="sidebar print-hide">
+            <div class="brand-header">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <div class="brand-title">
+                    <h1>صاحب علوش</h1>
+                    <span>لوحة الإدارة</span>
+                </div>
+                <button class="close-sidebar-mobile" id="closeSidebar"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+       
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item"><i class="fa-solid fa-chart-pie"></i> لوحة القيادة</a>
+                <a href="orders.html" class="nav-item active"><i class="fa-solid fa-cart-shopping"></i> إدارة الطلبات</a>
+                <a href="add-product.html" class="nav-item"><i class="fa-solid fa-plus-square"></i> إضافة منتج</a>
+                <a href="categories.html" class="nav-item"><i class="fa-solid fa-folder-tree"></i> إدارة الأقسام</a>
+                <a href="customers.html" class="nav-item"><i class="fa-solid fa-users"></i> إدارة العملاء</a>
+                <a href="financial-reports.html" class="nav-item"><i class="fa-solid fa-wallet"></i> التقارير المالية</a>
+                <a href="settings.html" class="nav-item "><i class="fa-solid fa-gear"></i> الإعدادات والصلاحيات</a>
+                <a href="notifications.html" class="nav-item"><i class="fa-regular fa-bell"></i> الإشعارات للبث</a>
+                <a href="banners.html" class="nav-item"><i class="fa-solid fa-images"></i> صور الواجهة والعروض</a>
+               
+            </nav>
+            
+            <div class="sidebar-footer">
+                <a href="../index.html" class="btn btn-outline" target="_blank">
+                    <i class="fa-solid fa-store"></i> زيارة المتجر
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="topbar print-hide">
+                <button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+                <div class="topbar-welcome">
+                    <h2>إدارة طلبات العملاء <span>🛒</span></h2>
+                </div>
+            </header>
+
+            <div class="content-body print-hide">
+                
+                <section class="section">
+                    <div class="section-header">
+                        <h2 class="section-title"><i class="fa-solid fa-clipboard-list"></i> مسار الطلبات (Order Pipeline)</h2>
+                        <p style="color: var(--text-muted); margin-top: 5px; font-weight: 500;">تابع طلبات عملائك وقم بتحديث حالتها خطوة بخطوة حتى التسليم.</p>
+                    </div>
+
+                    <div class="order-tabs" id="orderTabsContainer">
+                        <button class="order-tab active" data-status="all">جميع الطلبات</button>
+                        <button class="order-tab" data-status="قيد الانتظار">قيد المراجعة ⏳</button>
+                        <button class="order-tab" data-status="processing">قيد التجهيز 📦</button>
+                        <button class="order-tab" data-status="delivering">في الطريق 🚚</button>
+                        <button class="order-tab" data-status="completed">مكتملة ✅</button>
+                        <button class="order-tab" data-status="canceled">ملغاة ❌</button>
+                    </div>
+
+                    <div class="orders-grid" id="ordersGridContainer">
+                        </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, onSnapshot, query, orderBy, doc, updateDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b",
+            measurementId: "G-Q3587VPJN5"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // --- واجهة المستخدم الأساسية ---
+        window.showToast = function(message, type = 'success') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i> <span>${message}</span>`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 10);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        };
+
+        const sidebar = document.getElementById('sidebar');
+        document.getElementById('menuToggle').addEventListener('click', () => sidebar.classList.add('active'));
+        document.getElementById('closeSidebar').addEventListener('click', () => sidebar.classList.remove('active'));
+
+        setTimeout(() => { document.getElementById('startupLoader').classList.add('hidden'); }, 800);
+
+        // --- تعريف الحالات بألوانها وأيقوناتها (للاستخدام في البرمجة) ---
+        const statusConfig = {
+            'قيد الانتظار': { text: 'قيد المراجعة', class: 'status-pending', icon: 'fa-clock' },
+            'pending': { text: 'قيد المراجعة', class: 'status-pending', icon: 'fa-clock' },
+            'processing': { text: 'قيد التجهيز', class: 'status-processing', icon: 'fa-box-open' },
+            'delivering': { text: 'في الطريق', class: 'status-delivering', icon: 'fa-truck-fast' },
+            'completed': { text: 'مكتمل', class: 'status-completed', icon: 'fa-check-double' },
+            'canceled': { text: 'ملغي', class: 'status-canceled', icon: 'fa-xmark' }
+        };
+
+        let globalOrders = {}; 
+        const ordersGridContainer = document.getElementById('ordersGridContainer');
+
+        // --- جلب الطلبات بشكل لحظي من الفايربيز ---
+        onSnapshot(query(collection(db, "orders"), orderBy("createdAt", "desc")), (snapshot) => {
+            ordersGridContainer.innerHTML = '';
+            globalOrders = {};
+
+            if (snapshot.empty) {
+                ordersGridContainer.innerHTML = `
+                    <div style="text-align: center; padding: 50px; background: var(--surface); border-radius: 16px; border: 1px dashed var(--border-color);">
+                        <i class="fa-solid fa-clipboard-check" style="font-size: 50px; margin-bottom: 15px; color: var(--border-color);"></i>
+                        <p style="color: var(--text-muted); font-weight: 700; font-size: 18px;">لا توجد طلبات مسجلة حتى الآن.</p>
+                    </div>`;
+                return;
+            }
+
+            snapshot.forEach((docSnap) => {
+                const order = docSnap.data();
+                const id = docSnap.id;
+                globalOrders[id] = order;
+
+                const currentStatus = order.status || 'قيد الانتظار'; 
+                const config = statusConfig[currentStatus] || statusConfig['pending'];
+                
+                const orderDate = order.createdAt ? new Date(order.createdAt.seconds * 1000).toLocaleString('ar-IQ') : 'تاريخ غير متوفر';
+
+                ordersGridContainer.innerHTML += `
+                    <div class="order-card-pro" data-status="${currentStatus}">
+                        <div class="order-main-info">
+                            <div class="order-icon-box">
+                                <i class="fa-solid fa-receipt"></i>
+                            </div>
+                            <div class="order-details-text">
+                                <h3>العميل: ${order.customerName || 'عميل غير مسجل'}</h3>
+                                <p><i class="fa-solid fa-calendar-day"></i> ${orderDate}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="order-price">
+                            ${(order.totalPrice || 0).toLocaleString()} <span style="font-size: 14px; color: var(--text-muted);">د.ع</span>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span class="status-badge ${config.class}"><i class="fa-solid ${config.icon}"></i> ${config.text}</span>
+                            <button class="btn btn-outline" style="padding: 8px 15px; width: auto;" onclick="openOrderModal('${id}')">
+                                <i class="fa-solid fa-eye"></i> عرض التفاصيل
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            const activeTab = document.querySelector('.order-tab.active');
+            if(activeTab) filterOrders(activeTab.dataset.status);
+        });
+
+        // --- وظائف الفلترة (Tabs) ---
+        const tabs = document.querySelectorAll('.order-tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', (e) => {
+                tabs.forEach(t => t.classList.remove('active'));
+                e.target.classList.add('active');
+                filterOrders(e.target.dataset.status);
+            });
+        });
+
+        function filterOrders(status) {
+            const cards = document.querySelectorAll('.order-card-pro');
+            cards.forEach(card => {
+                if (status === 'all' || card.dataset.status === status) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // --- وظائف النافذة المنبثقة (Modal الفاتورة) ---
+        let currentEditingOrderId = null;
+
+        window.openOrderModal = (id) => {
+            const order = globalOrders[id];
+            if (!order) return;
+
+            currentEditingOrderId = id;
+            
+            // تم تصحيح أسماء الحقول هنا لتتطابق مع index.html
+            document.getElementById('modalOrderId').textContent = `#${id.slice(-6).toUpperCase()}`; 
+            document.getElementById('modalCustomerName').textContent = order.customerName || '--';
+            document.getElementById('modalCustomerPhone').textContent = order.customerPhone || '--'; // تم التصحيح
+            document.getElementById('modalCustomerAddress').textContent = order.customerAddress || '--'; // تم التصحيح
+            document.getElementById('modalOrderNotes').textContent = order.notes || 'لا يوجد'; // تمت إضافة الملاحظات
+            document.getElementById('modalOrderDate').textContent = order.createdAt ? new Date(order.createdAt.seconds * 1000).toLocaleString('ar-IQ') : '--';
+            document.getElementById('modalOrderStatus').value = order.status || 'قيد الانتظار';
+            document.getElementById('modalTotalAmount').textContent = `${(order.totalPrice || 0).toLocaleString()} د.ع`; // تم التصحيح
+
+            // بناء جدول المنتجات
+            const itemsTbody = document.getElementById('modalOrderItems');
+            itemsTbody.innerHTML = '';
+            
+            if (order.items && order.items.length > 0) {
+                order.items.forEach(item => {
+                    const qty = item.qty || item.quantity || 1; // دعم لكلا التسميتين
+                    const lineTotal = (item.price || 0) * qty;
+                    itemsTbody.innerHTML += `
+                        <tr>
+                            <td>${item.name || 'منتج غير معروف'}</td>
+                            <td>${qty}</td>
+                            <td>${(item.price || 0).toLocaleString()}</td>
+                            <td>${lineTotal.toLocaleString()}</td>
+                        </tr>
+                    `;
+                });
+            } else {
+                itemsTbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">لا توجد منتجات مسجلة في هذا الطلب!</td></tr>';
+            }
+
+            document.getElementById('orderModal').classList.add('active');
+        };
+
+        window.closeOrderModal = () => {
+            document.getElementById('orderModal').classList.remove('active');
+            currentEditingOrderId = null;
+        };
+
+        // --- تحديث حالة الطلب ---
+        window.updateOrderStatus = async () => {
+            if (!currentEditingOrderId) return;
+            
+            const newStatus = document.getElementById('modalOrderStatus').value;
+            const btn = document.getElementById('saveOrderStatusBtn');
+            
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+            btn.disabled = true;
+
+            try {
+                await updateDoc(doc(db, "orders", currentEditingOrderId), { status: newStatus });
+                showToast("تم تحديث حالة الطلب بنجاح!", "success");
+                closeOrderModal();
+            } catch (error) {
+                showToast("حدث خطأ أثناء تحديث الحالة.", "error");
+            } finally {
+                btn.innerHTML = 'حفظ الحالة الجديدة <i class="fa-solid fa-check"></i>';
+                btn.disabled = false;
+            }
+        };
+
+    </script>
+</body>
+</html>

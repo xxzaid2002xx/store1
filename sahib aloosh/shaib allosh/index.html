@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عطاريات صاحب علوش | الصفحة الرئيسية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+
+  <style>
+/* =========================================
+   1. الإعدادات الأساسية والخطوط المتغيرات
+========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #2e8b57; /* أخضر عشبي */
+    --secondary-color: #d4a373; /* لون ترابي/خشبي */
+    --bg-color: #f8f9fa;
+    --text-dark: #333333;
+    --text-light: #666666;
+    --white: #ffffff;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    direction: rtl; /* تفعيل الاتجاه العربي */
+    padding-bottom: 70px; /* مسافة للنافذة السفلية في الموبايل */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    font-family: inherit;
+}
+
+/* =========================================
+   2. الهيدر (الشريط العلوي)
+========================================= */
+.header {
+    background-color: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* الشعار */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon i {
+    font-size: 24px;
+    color: var(--primary-color);
+}
+
+.brand-text h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary-color);
+    line-height: 1.2;
+}
+
+.brand-text span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* روابط الديسكتوب */
+.desktop-nav {
+    display: flex;
+    gap: 20px;
+}
+
+.desktop-nav a {
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.desktop-nav a:hover, .desktop-nav a.active {
+    color: var(--primary-color);
+}
+
+/* شريط البحث (ديسكتوب) */
+.search-bar-desktop {
+    display: flex;
+    align-items: center;
+    background: var(--bg-color);
+    border-radius: 25px;
+    padding: 8px 15px;
+    width: 300px;
+    border: 1px solid #eee;
+}
+
+.search-bar-desktop i {
+    color: var(--text-light);
+    margin-left: 10px;
+}
+
+.search-bar-desktop input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+}
+
+/* الأزرار والإشعارات */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+}
+
+.header-icon-btn, .cart-btn {
+    font-size: 20px;
+    color: var(--text-dark);
+    position: relative;
+    transition: var(--transition);
+}
+
+.header-icon-btn:hover, .cart-btn:hover {
+    color: var(--primary-color);
+}
+
+.icon-badge, .cart-badge, .icon-badge-nav {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background-color: #e63946;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 50%;
+}
+
+/* قائمة الإشعارات المنسدلة (مخفية افتراضياً) */
+.notifications-dropdown {
+    display: none; /* يتم التغيير عبر جافاسكريبت */
+    position: absolute;
+    top: 40px;
+    left: 0;
+    background: var(--white);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    width: 250px;
+    overflow: hidden;
+    z-index: 101;
+}
+
+.notif-header {
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.notif-empty {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-size: 14px;
+}
+
+/* =========================================
+   3. البحث في الموبايل
+========================================= */
+.mobile-search-container {
+    display: none; /* يظهر فقط في الموبايل */
+    padding: 0 5%;
+}
+
+.mobile-search-box {
+    display: flex;
+    align-items: center;
+    background: var(--white);
+    border-radius: 25px;
+    padding: 10px 15px;
+    box-shadow: var(--shadow);
+}
+
+.mobile-search-box i {
+    color: var(--primary-color);
+    margin-left: 10px;
+}
+
+.mobile-search-box input {
+    border: none;
+    background: transparent;
+    outline: none;
+    width: 100%;
+    font-size: 14px;
+}
+
+/* =========================================
+   4. القائمة السفلية (الموبايل فقط)
+========================================= */
+.mobile-bottom-nav {
+    display: none; /* تظهر فقط في الموبايل */
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    background: var(--white);
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    z-index: 100;
+    justify-content: space-around;
+    padding: 10px 0;
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text-light);
+    position: relative;
+}
+
+.nav-item i {
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.nav-item.active {
+    color: var(--primary-color);
+}
+
+/* =========================================
+   5. سلة المشتريات (Sidebar)
+========================================= */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    display: none; /* يتم التغيير عبر جافاسكريبت */
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -350px; /* مخفية خارج الشاشة (اتجاه اليمين للعربي) */
+    width: 320px;
+    height: 100%;
+    background: var(--white);
+    z-index: 1000;
+    transition: right 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+}
+
+/* فئة مساعدة لفتح السلة عبر جافاسكريبت */
+.cart-sidebar.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-header h2 {
+    font-size: 18px;
+    color: var(--primary-color);
+}
+
+.close-cart {
+    font-size: 20px;
+    color: var(--text-light);
+}
+
+.cart-items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.cart-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 18px;
+}
+
+.btn-whatsapp {
+    width: 100%;
+    background: #25D366;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    transition: 0.2s;
+}
+
+.btn-whatsapp:hover {
+    background: #1ebe57;
+}
+
+/* =========================================
+   6. النافذة المنبثقة للمنتج (Modal)
+========================================= */
+.product-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: 999;
+    display: none;
+}
+
+.product-modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+    width: 90%;
+    max-width: 400px;
+    border-radius: 15px;
+    z-index: 1000;
+    display: none; /* يتم التغيير عبر جافاسكريبت */
+    overflow: hidden;
+}
+
+.close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255,255,255,0.8);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+}
+
+.modal-img-container img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.modal-product-details {
+    padding: 20px;
+}
+
+.modal-product-details h2 {
+    font-size: 20px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.min-order-badge {
+    background: #fff3cd;
+    color: #856404;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-bottom: 15px;
+    gap: 5px;
+    align-items: center;
+}
+
+#modalProductDesc {
+    font-size: 14px;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.modal-price-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.modal-bottom-action {
+    padding: 15px 20px;
+    background: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.modal-qty-control {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 5px 15px;
+}
+
+.modal-qty-control button {
+    font-size: 18px;
+    color: var(--primary-color);
+    padding: 5px 10px;
+}
+
+.modal-add-btn {
+    background: var(--primary-color);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.modal-add-btn:hover {
+    background: #246e45;
+}
+
+/* =========================================
+   7. التجاوب مع الشاشات (Media Queries)
+========================================= */
+@media (max-width: 768px) {
+    .desktop-nav, .search-bar-desktop {
+        display: none; /* إخفاء عناصر الديسكتوب */
+    }
+
+    .mobile-search-container {
+        display: block; /* إظهار بحث الموبايل */
+    }
+
+    .mobile-bottom-nav {
+        display: flex; /* إظهار القائمة السفلية للموبايل */
+    }
+
+    .cart-btn {
+        display: none; /* إخفاء سلة الديسكتوب لأنها موجودة في الأسفل */
+    }
+}
+
+@media (min-width: 769px) {
+    body {
+        padding-bottom: 0; /* إزالة المساحة السفلية في الديسكتوب */
+    }
+}
+  </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="dashbord/login.html" class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+                <div class="brand-text">
+                    <h1>صاحب علوش</h1>
+                    <span>للعطارة والأعشاب</span>
+                </div>
+            </a>
+
+            <ul class="desktop-nav">
+                <li><a href="index.html" class="active">الرئيسية</a></li>
+                <li><a href="categories.html">الأقسام</a></li>
+                <li><a href="favorites.html">المفضلة</a></li>
+            </ul>
+
+            <div class="search-bar-desktop">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="شنو اللي تدور عليه؟">
+            </div>
+
+            <div class="nav-actions">
+                <button class="header-icon-btn" onclick="toggleNotifications()">
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="icon-badge" id="notificationBadge">0</span>
+                </button>
+                
+                <div class="notifications-dropdown" id="notificationsDropdown">
+                    <div class="notif-header">الإشعارات</div>
+                    <div id="notifList">
+                        <div class="notif-empty">لا توجد إشعارات حالياً</div>
+                    </div>
+                </div>
+
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cartBadgeDesktop">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="mobile-search-container">
+        <div class="mobile-search-box" style="margin-top: 20px;">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" placeholder="ابحث عن منتج، عشب، أو بهار...">
+        </div>
+    </section>
+
+    <section class="hero" id="heroBannerContainer"></section>
+
+    <div id="dynamicProductsContainer"></div>
+
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item active"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+        <a href="categories.html" class="nav-item"><i class="fa-solid fa-border-all"></i><span>الأقسام</span></a>
+        <a href="#" class="nav-item nav-item-container" onclick="toggleCart(); event.preventDefault();">
+            <i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="icon-badge-nav" id="cartBadgeMobile">0</span>
+        </a>
+        <a href="favorites.html" class="nav-item"><i class="fa-solid fa-heart"></i><span>المفضلة</span></a>
+    </nav>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2><i class="fa-solid fa-cart-shopping"></i> سلة المشتريات</h2>
+            <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItemsContainer"></div>
+        <div class="cart-footer">
+            <div class="cart-total-row">
+                <span>المجموع الكلي:</span>
+                <span><span id="cartTotalPrice">0</span> د.ع</span>
+            </div>
+            <button class="btn-whatsapp" onclick="checkoutWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> اطلب هسه على الواتساب
+            </button>
+        </div>
+    </div>
+
+    <div class="product-modal-overlay" id="productModalOverlay" onclick="closeProductModal()"></div>
+    <div class="product-modal" id="productModal">
+        <button class="close-modal-btn" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-img-container">
+            <img id="modalProductImage" src="" alt="Product">
+        </div>
+        <div class="modal-product-details">
+            <h2 id="modalProductName">اسم المنتج</h2>
+            <div class="min-order-badge" style="display: inline-flex;"><i class="fa-solid fa-circle-info"></i> أقل كمية للطلب: <span id="modalMinOrder">1</span></div>
+            <p id="modalProductDesc">الوصف الكامل يظهر هنا بدون أي قص...</p>
+            <div class="modal-price-row">
+                <span class="price-label">سعر المفرد:</span>
+                <span class="price-value"><span id="modalProductPrice">0</span> د.ع</span>
+            </div>
+        </div>
+        <div class="modal-bottom-action">
+            <div class="modal-qty-control">
+                <button onclick="changeModalQty(1)"><i class="fa-solid fa-plus"></i></button>
+                <span id="modalQtyDisplay">1</span>
+                <button onclick="changeModalQty(-1)"><i class="fa-solid fa-minus"></i></button>
+            </div>
+            <button class="modal-add-btn" onclick="confirmAddToCart()">
+                <span>إضافة للسلة بقيمة</span> (<span id="modalTotalPrice">0</span> د.ع)
+            </button>
+        </div>
+    </div>
+
+   <script type="module">
+     // =========================================================================
+// 1. بداية كود: الاتصال بقاعدة البيانات (Firebase) والمتغيرات الأساسية
+// =========================================================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+    authDomain: "sahib-alosh-store.firebaseapp.com",
+    projectId: "sahib-alosh-store",
+    storageBucket: "sahib-alosh-store.firebasestorage.app",
+    messagingSenderId: "1029081325266",
+    appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b",
+    measurementId: "G-Q3587VPJN5"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// استدعاء السلة والمفضلة من ذاكرة المتصفح (LocalStorage)
+window.globalProductsList = [];
+let cart = JSON.parse(localStorage.getItem('sahib_alosh_cart')) || [];
+let favorites = JSON.parse(localStorage.getItem('sahib_alosh_favs')) || [];
+// --- نهاية كود الاتصال وقاعدة البيانات ---
+
+
+
+// =========================================================================
+// 2. بداية كود: نظام البحث الذكي (للحاسوب والموبايل)
+// =========================================================================
+const searchInputDesk = document.querySelector('.search-bar-desktop input');
+const searchInputMob = document.querySelector('.mobile-search-box input');
+
+function performSearch(query) {
+    const searchTerm = query.toLowerCase();
+    const productCards = document.querySelectorAll('.product-card');
+
+    productCards.forEach(card => {
+        const productName = card.querySelector('h3').textContent.toLowerCase();
+        const parentSection = card.closest('.container');
+        
+        if (productName.includes(searchTerm)) {
+            card.style.display = 'flex';
+            if (parentSection) parentSection.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+            const remainingCards = parentSection.querySelectorAll('.product-card[style*="display: flex"], .product-card:not([style*="display: none"])');
+            if (remainingCards.length === 0) {
+                parentSection.style.display = 'none';
+            }
+        }
+    });
+}
+
+// تفعيل البحث عند الكتابة في مربع البحث
+searchInputDesk.addEventListener('input', (e) => performSearch(e.target.value));
+searchInputMob.addEventListener('input', (e) => performSearch(e.target.value));
+// --- نهاية كود البحث ---
+
+
+
+// =========================================================================
+// 3. بداية كود: نظام الإشعارات (الجرس والتنبيهات)
+// =========================================================================
+// طلب إذن المتصفح لإرسال إشعارات للمستخدم
+if ("Notification" in window) { Notification.requestPermission(); }
+
+// دالة فتح وإغلاق قائمة الإشعارات
+window.toggleNotifications = () => { document.getElementById('notificationsDropdown').classList.toggle('active'); };
+
+let isInitialLoad = true; 
+onSnapshot(query(collection(db, "notifications"), orderBy("createdAt", "desc")), (snapshot) => {
+    const count = snapshot.size;
+    const badge = document.getElementById('notificationBadge');
+    const notifList = document.getElementById('notifList');
+    
+    // تحديث رقم الإشعارات على الجرس
+    badge.textContent = count;
+    badge.style.display = count === 0 ? 'none' : 'flex';
+
+    // طباعة الإشعارات في القائمة
+    if (count > 0) {
+        notifList.innerHTML = '';
+        snapshot.forEach(doc => { notifList.innerHTML += `<div class="notif-item">${doc.data().text}</div>`; });
+    } else {
+        notifList.innerHTML = '<div class="notif-empty">لا توجد إشعارات حالياً</div>';
+    }
+
+    // إرسال تنبيه من المتصفح عند إضافة إشعار جديد
+    snapshot.docChanges().forEach((change) => {
+        if (change.type === "added" && !isInitialLoad) {
+            if (Notification.permission === "granted") {
+                new Notification("عطاريات صاحب علوش", {
+                    body: change.doc.data().text,
+                    icon: "https://cdn-icons-png.flaticon.com/512/1147/1147805.png",
+                    dir: "rtl"
+                });
+            }
+        }
+    });
+    isInitialLoad = false; 
+});
+// --- نهاية كود الإشعارات ---
+
+
+
+// =========================================================================
+// 4. بداية كود: البانر الإعلاني (أعلى الصفحة)
+// =========================================================================
+const heroBannerContainer = document.getElementById('heroBannerContainer');
+onSnapshot(query(collection(db, "offers"), orderBy("createdAt", "desc"), limit(1)), (snapshot) => {
+    if (!snapshot.empty) {
+        const offerData = snapshot.docs[0].data();
+        heroBannerContainer.innerHTML = `
+            <div style="width: 100%; overflow: hidden; border-radius: 20px; box-shadow: var(--shadow);">
+                <img src="${offerData.imageUrl}" style="width: 100%; height: auto; display: block; object-fit: contain;" alt="عرض المتجر">
+            </div>`;
+    } else {
+        heroBannerContainer.innerHTML = `
+            <div style="background: var(--primary); min-height: 150px; display: flex; align-items: center; justify-content: center; border-radius: 20px;">
+                <h2 style="color: white; font-size: 18px;">مرحباً بكم في عطاريات صاحب علوش</h2>
+            </div>`;
+    }
+});
+// --- نهاية كود البانر الإعلاني ---
+
+
+
+// =========================================================================
+// 5. بداية كود: نظام المفضلة (إضافة/إزالة المنتجات من المفضلة)
+// =========================================================================
+window.toggleFavorite = (btnElement, productId) => {
+    const index = favorites.indexOf(productId);
+    if (index === -1) {
+        // إذا لم يكن في المفضلة، أضفه
+        favorites.push(productId);
+        btnElement.classList.add('active');
+    } else {
+        // إذا كان موجوداً، احذفه منها
+        favorites.splice(index, 1);
+        btnElement.classList.remove('active');
+    }
+    // حفظ التحديثات في المتصفح
+    localStorage.setItem('sahib_alosh_favs', JSON.stringify(favorites));
+};
+// --- نهاية كود المفضلة ---
+
+
+
+// =========================================================================
+// 6. بداية كود: جلب المنتجات وتوزيعها في الصفحة (البطاقات والأقسام)
+// =========================================================================
+const dynamicProductsContainer = document.getElementById('dynamicProductsContainer');
+onSnapshot(query(collection(db, "products"), orderBy("createdAt", "desc")), (snapshot) => {
+    window.globalProductsList = [];
+    snapshot.forEach(doc => window.globalProductsList.push({ id: doc.id, ...doc.data() }));
+
+    let finalHtml = '';
+    
+    // جلب أحدث 4 منتجات وعرضها في قسم "وصلنا حديثاً"
+    const latestProducts = window.globalProductsList.slice(0, 4);
+    if (latestProducts.length > 0) {
+        finalHtml += buildProductSection('وصلنا حديثاً <i class="fa-solid fa-fire" style="color: var(--danger);"></i>', latestProducts, 'جديد');
+    }
+
+    // تجميع المنتجات بناءً على الأقسام (Categories)
+    const groupedProducts = {};
+    window.globalProductsList.forEach(prod => {
+        if (!groupedProducts[prod.category]) groupedProducts[prod.category] = [];
+        groupedProducts[prod.category].push(prod);
+    });
+
+    // بناء الأقسام بناءً على التجميع
+    for (const [categoryName, productsList] of Object.entries(groupedProducts)) {
+        finalHtml += buildProductSection(categoryName, productsList, categoryName);
+    }
+
+    // عرض المنتجات في الصفحة وتحديث السلة
+    dynamicProductsContainer.innerHTML = finalHtml;
+    updateCartDisplay(); 
+});
+
+// دالة مساعدة لبناء شكل (HTML) قسم المنتجات والبطاقات
+function buildProductSection(sectionTitle, products, badgeLabel) {
+    let html = `<section class="container" style="margin-top: 30px;">
+        <div class="section-header"><h2 class="section-title">${sectionTitle}</h2><a href="categories.html" class="view-all">عرض الكل</a></div>
+        <div class="products-scroll">`;
+
+    products.forEach(p => {
+        const minOrder = p.minOrder ? p.minOrder : 1;
+        const stockOpacity = p.isAvailable ? "1" : "0.5";
+        const outOfStockText = p.isAvailable ? "" : "<span style='color: red; font-size: 11px; font-weight:bold; display:block;'>نفذ المخزون حالياً</span>";
+        const isFav = favorites.includes(p.id) ? 'active' : '';
+
+        // جعل الكرت قابلاً للضغط فقط إذا كان المنتج متوفراً
+        const cardClickEvent = p.isAvailable ? `onclick="openProductModal('${p.id}')"` : '';
+        const cardCursor = p.isAvailable ? 'cursor: pointer;' : 'cursor: default;';
+
+        html += `
+            <div class="product-card" style="opacity: ${stockOpacity}; ${cardCursor}" ${cardClickEvent}>
+                <span class="product-badge">${badgeLabel}</span>
+                <button class="btn-wishlist ${isFav}" onclick="toggleFavorite(this, '${p.id}'); event.stopPropagation();">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+                <img src="${p.imageUrl}" alt="${p.name}" class="product-img">
+                <div class="product-info">
+                    <h3>${p.name}</h3>
+                    ${outOfStockText}
+                    <p class="product-desc">${p.desc}</p>
+                    <div class="min-order-badge"><i class="fa-solid fa-box-open"></i> أقل عدد: ${minOrder}</div>
+                    <div class="price-row">
+                        <span class="product-price">${(p.price).toLocaleString()} د.ع</span>
+                        <button class="btn-add-cart" ${!p.isAvailable ? 'disabled style="background:gray"' : `onclick="event.stopPropagation(); openProductModal('${p.id}')"`}><i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>`;
+    });
+
+    html += `</div></section>`;
+    return html;
+}
+// --- نهاية كود جلب وتوزيع المنتجات ---
+
+
+
+// =========================================================================
+// 7. بداية كود: النافذة المنبثقة لتفاصيل المنتج واختيار الكمية (Modal)
+// =========================================================================
+let currentModalProduct = null;
+let currentModalQty = 1;
+
+// فتح النافذة المنبثقة
+window.openProductModal = (id) => {
+    const prod = window.globalProductsList.find(p => p.id === id);
+    if(!prod) return;
+
+    const minOrder = prod.minOrder ? parseInt(prod.minOrder) : 1;
+    currentModalProduct = { ...prod, minOrder };
+    currentModalQty = minOrder;
+
+    // تمرير بيانات المنتج للنافذة
+    document.getElementById('modalProductImage').src = prod.imageUrl;
+    document.getElementById('modalProductName').textContent = prod.name;
+    document.getElementById('modalProductDesc').textContent = prod.desc || 'لا يوجد وصف إضافي للمنتج.';
+    document.getElementById('modalProductPrice').textContent = prod.price.toLocaleString();
+    document.getElementById('modalMinOrder').textContent = minOrder;
+    
+    updateModalDisplay();
+
+    // إظهار النافذة
+    document.getElementById('productModalOverlay').classList.add('active');
+    document.getElementById('productModal').classList.add('active');
+};
+
+// إغلاق النافذة المنبثقة
+window.closeProductModal = () => {
+    document.getElementById('productModal').classList.remove('active');
+    document.getElementById('productModalOverlay').classList.remove('active');
+};
+
+// تحديث السعر الإجمالي داخل النافذة المنبثقة بناءً على الكمية
+window.updateModalDisplay = () => {
+    if (!currentModalProduct) return;
+    document.getElementById('modalQtyDisplay').textContent = currentModalQty;
+    const total = currentModalQty * currentModalProduct.price;
+    document.getElementById('modalTotalPrice').textContent = total.toLocaleString();
+};
+
+// زيادة أو نقصان الكمية داخل النافذة المنبثقة
+window.changeModalQty = (amount) => {
+    if (!currentModalProduct) return;
+    let newQty = currentModalQty + amount;
+    // منع تقليل الكمية عن الحد الأدنى للطلب
+    if (newQty < currentModalProduct.minOrder) {
+        newQty = currentModalProduct.minOrder;
+    }
+    currentModalQty = newQty;
+    updateModalDisplay();
+};
+// --- نهاية كود النافذة المنبثقة ---
+
+
+
+// =========================================================================
+// 8. بداية كود: نظام سلة المشتريات (فتح، إضافة، تعديل وحذف)
+// =========================================================================
+// فتح وإغلاق السلة الجانبية
+window.toggleCart = () => {
+    document.getElementById('cartOverlay').classList.toggle('active');
+    document.getElementById('cartSidebar').classList.toggle('active');
+};
+
+// تحديث الرقم الصغير الموجود فوق أيقونة السلة (عدد المنتجات)
+function updateCartBadge() {
+    const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+    document.getElementById('cartBadgeDesktop').textContent = totalItems;
+    document.getElementById('cartBadgeMobile').textContent = totalItems;
+}
+
+// عرض محتويات السلة وتحديث الأسعار
+window.updateCartDisplay = () => {
+    const container = document.getElementById('cartItemsContainer');
+    // إذا كانت السلة فارغة
+    if (cart.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:var(--text-muted); padding:20px; font-weight:bold;">السلة فارغة حالياً</div>';
+        document.getElementById('cartTotalPrice').textContent = '0';
+        updateCartBadge();
+        return;
+    }
+    
+    // إذا كان فيها منتجات
+    let html = '';
+    let grandTotal = 0;
+    
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        grandTotal += itemTotal;
+        html += `
+            <div class="cart-item">
+                <img src="${item.imageUrl}" alt="${item.name}">
+                <div class="cart-item-info">
+                    <div class="cart-item-title">${item.name}</div>
+                    <div class="cart-item-price">${item.price.toLocaleString()} د.ع</div>
+                    <div class="quantity-control">
+                        <button class="quantity-btn" onclick="changeCartQty(${index}, 1)">+</button>
+                        <span style="font-weight:bold; min-width:20px; text-align:center;">${item.qty}</span>
+                        <button class="quantity-btn" onclick="changeCartQty(${index}, -1)">-</button>
+                    </div>
+                </div>
+                <button class="remove-item" onclick="removeCartItem(${index})"><i class="fa-solid fa-trash"></i></button>
+            </div>`;
+    });
+    
+    container.innerHTML = html;
+    document.getElementById('cartTotalPrice').textContent = grandTotal.toLocaleString();
+    updateCartBadge();
+};
+
+// تغيير كمية المنتج الموجود داخل السلة
+window.changeCartQty = (index, amount) => {
+    cart[index].qty += amount;
+    if (cart[index].qty < cart[index].minOrder) {
+        cart[index].qty = cart[index].minOrder;
+    }
+    localStorage.setItem('sahib_alosh_cart', JSON.stringify(cart));
+    updateCartDisplay();
+};
+
+// حذف منتج من السلة
+window.removeCartItem = (index) => {
+    cart.splice(index, 1);
+    localStorage.setItem('sahib_alosh_cart', JSON.stringify(cart));
+    updateCartDisplay();
+};
+
+// زر "إضافة للسلة" الموجود داخل النافذة المنبثقة
+window.confirmAddToCart = () => {
+    if (!currentModalProduct) return;
+    
+    const existingIndex = cart.findIndex(item => item.id === currentModalProduct.id);
+    if (existingIndex > -1) {
+        // إذا كان المنتج في السلة مسبقاً، قم بتحديث كميته
+        cart[existingIndex].qty = currentModalQty; 
+    } else {
+        // إذا كان منتجاً جديداً، أضفه للسلة
+        cart.push({
+            id: currentModalProduct.id,
+            name: currentModalProduct.name,
+            price: currentModalProduct.price,
+            imageUrl: currentModalProduct.imageUrl,
+            qty: currentModalQty,
+            minOrder: currentModalProduct.minOrder
+        });
+    }
+    
+    localStorage.setItem('sahib_alosh_cart', JSON.stringify(cart));
+    updateCartDisplay(); // تحديث شكل السلة
+    closeProductModal(); // إغلاق نافذة المنتج
+    toggleCart(); // فتح السلة الجانبية للمستخدم
+};
+// --- نهاية كود سلة المشتريات ---
+
+
+
+// =========================================================================
+// 9. بداية كود: إتمام الطلب وتحويل العميل للواتساب (Checkout)
+// =========================================================================
+window.checkoutWhatsApp = () => {
+    if (cart.length === 0) return alert('السلة فارغة!');
+    
+    // بناء الرسالة التي ستصلك على الواتساب
+    let message = 'مرحباً عطاريات صاحب علوش، أريد طلب المنتجات التالية:\n\n';
+    let grandTotal = 0;
+    
+    cart.forEach(item => {
+        const total = item.price * item.qty;
+        grandTotal += total;
+        message += `* ${item.name}\n  العدد: ${item.qty} | السعر: ${total.toLocaleString()} د.ع\n\n`;
+    });
+    message += `*المجموع الكلي للحساب:* ${grandTotal.toLocaleString()} د.ع`;
+    
+    // تحويل المستخدم للواتساب المخصص (ضع رقمك هنا)
+    const phone = "9647700000000"; 
+    window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
+};
+// --- نهاية كود إتمام الطلب عبر الواتساب ---
+   </script>
+</body>
+</html>

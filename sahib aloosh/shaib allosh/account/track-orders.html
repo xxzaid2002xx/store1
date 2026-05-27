@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>متابعة الطلبات | صاحب علوش</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        body {
+            background-color: #f1f5f9;
+            padding-bottom: 80px;
+        }
+
+        .track-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            background: var(--surface);
+            border: 1px solid var(--border-color);
+            width: 40px; height: 40px;
+            border-radius: 12px;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--text-main);
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .page-header h2 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+        }
+
+        /* كروت الطلبات */
+        .order-track-card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .order-track-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+            margin-bottom: 20px;
+        }
+
+        .order-track-id {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-main);
+        }
+        
+        .order-track-date {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .order-track-price {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        /* شريط التتبع (Stepper) */
+        .stepper {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+        }
+
+        .step {
+            display: flex;
+            gap: 15px;
+            position: relative;
+            padding-bottom: 25px;
+        }
+
+        .step:last-child {
+            padding-bottom: 0;
+        }
+
+        /* الخط الواصل بين الدوائر */
+        .step::before {
+            content: '';
+            position: absolute;
+            right: 17px; /* توسيط الخط مع الدائرة (35px / 2) */
+            top: 35px;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+            z-index: 1;
+        }
+        .step:last-child::before { display: none; }
+
+        /* تلوين الخط إذا كانت الخطوة التي بعده مكتملة */
+        .step.line-active::before {
+            background: var(--primary);
+        }
+
+        .step-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--border-color);
+            color: var(--text-muted);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            z-index: 2;
+            position: relative;
+            transition: 0.3s;
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 6px;
+        }
+
+        .step-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .step-desc {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* حالات الخطوات */
+        .step.completed .step-icon {
+            background: var(--primary);
+            color: white;
+        }
+        .step.completed .step-title {
+            color: var(--text-main);
+        }
+
+        .step.active .step-icon {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 5px rgba(44, 95, 45, 0.2);
+            animation: pulse 2s infinite;
+        }
+        .step.active .step-title {
+            color: var(--primary);
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(44, 95, 45, 0.4); }
+            70% { box-shadow: 0 0 0 8px rgba(44, 95, 45, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(44, 95, 45, 0); }
+        }
+
+        /* شاشة فارغة */
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            background: var(--surface);
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 1px dashed var(--border-color);
+        }
+        .empty-state i {
+            font-size: 50px;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+        .empty-state h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+        .empty-state p { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; }
+        
+        .btn-shop {
+            background: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            border: none;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-sparkles"></i></div>
+                <div class="brand-text">
+                    <h1>صاحب علوش</h1>
+                    <span>لتجارة الأعشاب والكوزمتك</span>
+                </div>
+            </a>
+        </div>
+    </header>
+
+    <main class="track-container">
+        
+        <div class="page-header">
+            <button class="back-btn" onclick="window.history.back()"><i class="fa-solid fa-arrow-right"></i></button>
+            <h2>طلباتي الحالية قيد التنفيذ</h2>
+        </div>
+
+        <div id="ordersLoader" style="text-align: center; padding: 40px;">
+            <i class="fa-solid fa-spinner fa-spin fa-2x" style="color: var(--primary);"></i>
+            <p style="margin-top: 15px; font-weight: 700;">جاري جلب بيانات الطلبات...</p>
+        </div>
+
+        <div id="ordersWrapper">
+            </div>
+
+    </main>
+
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+        <a href="categories.html" class="nav-item"><i class="fa-solid fa-border-all"></i><span>الأقسام</span></a>
+        <a href="index.html?openCart=true" class="nav-item">
+            <i class="fa-solid fa-basket-shopping"></i><span>السلة</span>
+        </a>
+        <a href="favorites.html" class="nav-item"><i class="fa-solid fa-heart"></i><span>المفضلة</span></a>
+        <a href="account.html" class="nav-item active"><i class="fa-solid fa-user"></i><span>حسابي</span></a>
+    </nav>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // التحقق من تسجيل الدخول
+        const customer = JSON.parse(localStorage.getItem('sahib_alosh_customer'));
+        if (!customer || !customer.phone) {
+            window.location.href = "auth.html";
+        }
+
+        const ordersWrapper = document.getElementById('ordersWrapper');
+        const loader = document.getElementById('ordersLoader');
+
+        // جلب الطلبات الخاصة بالعميل المسجل فقط
+        const q = query(collection(db, "orders"), where("customerPhone", "==", customer.phone));
+
+        onSnapshot(q, (snapshot) => {
+            loader.style.display = 'none';
+            ordersWrapper.innerHTML = '';
+
+            const orders = [];
+            snapshot.forEach(doc => {
+                orders.push({ id: doc.id, ...doc.data() });
+            });
+
+            // ترتيب الطلبات (الأحدث أولاً)
+            orders.sort((a, b) => (b.createdAt?.toMillis() || 0) - (a.createdAt?.toMillis() || 0));
+
+            // فلترة الطلبات الجارية فقط (استبعاد المكتملة والملغاة)
+            const activeOrders = orders.filter(o => {
+                const s = o.status || 'pending';
+                return s !== 'completed' && s !== 'canceled' && s !== 'مكتمل وتم التسليم ✅' && s !== 'ملغي ❌';
+            });
+
+            if (activeOrders.length === 0) {
+                ordersWrapper.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fa-solid fa-box-open"></i>
+                        <h3>لا توجد طلبات جارية حالياً</h3>
+                        <p>جميع طلباتك السابقة تم تسليمها أو ليس لديك طلبات نشطة في الوقت الحالي.</p>
+                        <button class="btn-shop" onclick="window.location.href='index.html'">تصفح المتجر الآن</button>
+                    </div>
+                `;
+                return;
+            }
+
+            // رسم كل طلب
+            activeOrders.forEach(order => {
+                const orderId = order.id.slice(-6).toUpperCase();
+                const price = (order.totalPrice || 0).toLocaleString();
+                const date = order.createdAt ? new Date(order.createdAt.toMillis()).toLocaleString('ar-IQ') : '--';
+                
+                // تحديد المرحلة الحالية برمجياً بناءً على الحالة في الفايربيس
+                let s1Class = '', s2Class = '', s3Class = '';
+                let l1Class = '', l2Class = '';
+                const currentStatus = order.status || 'pending';
+
+                if (currentStatus === 'قيد الانتظار' || currentStatus === 'pending') {
+                    s1Class = 'active'; 
+                } else if (currentStatus === 'processing' || currentStatus.includes('التجهيز')) {
+                    s1Class = 'completed'; l1Class = 'line-active';
+                    s2Class = 'active';
+                } else if (currentStatus === 'delivering' || currentStatus.includes('مندوب') || currentStatus.includes('الطريق')) {
+                    s1Class = 'completed'; l1Class = 'line-active';
+                    s2Class = 'completed'; l2Class = 'line-active';
+                    s3Class = 'active';
+                }
+
+                const cardHtml = `
+                    <div class="order-track-card">
+                        <div class="order-track-header">
+                            <div>
+                                <div class="order-track-id">طلب #${orderId}</div>
+                                <div class="order-track-date"><i class="fa-solid fa-clock"></i> ${date}</div>
+                            </div>
+                            <div class="order-track-price">${price} د.ع</div>
+                        </div>
+
+                        <div class="stepper">
+                            <div class="step ${s1Class} ${l1Class}">
+                                <div class="step-icon"><i class="fa-solid fa-clipboard-check"></i></div>
+                                <div class="step-content">
+                                    <div class="step-title">قيد المراجعة والانتظار</div>
+                                    <div class="step-desc">تم استلام طلبك وبانتظار تأكيد الإدارة.</div>
+                                </div>
+                            </div>
+
+                            <div class="step ${s2Class} ${l2Class}">
+                                <div class="step-icon"><i class="fa-solid fa-box-open"></i></div>
+                                <div class="step-content">
+                                    <div class="step-title">قيد التجهيز بالمخزن</div>
+                                    <div class="step-desc">نقوم الآن بتغليف وتجهيز منتجاتك بعناية.</div>
+                                </div>
+                            </div>
+
+                            <div class="step ${s3Class}">
+                                <div class="step-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                                <div class="step-content">
+                                    <div class="step-title">في الطريق إليك</div>
+                                    <div class="step-desc">طلبك مع المندوب وسيصلك في أقرب وقت.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                ordersWrapper.innerHTML += cardHtml;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تسجيل الدخول / الانضمام للمتجر | صاحب علوش</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="index.css">
+
+    <style>
+        :root {
+            --primary: #2C5F2D;
+            --primary-light: #97BC62;
+            --accent: #D4A373;
+            --bg-color: #F8F9FA;
+            --surface: #FFFFFF;
+            --text-main: #2D3748;
+            --text-muted: #718096;
+            --border-color: #EDF2F7;
+            --danger: #E53E3E;
+            --success: #38A169;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+        }
+
+        .auth-card {
+            background: var(--surface);
+            max-width: 450px;
+            width: 100%;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid var(--border-color);
+            padding: 35px 25px;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* إخفاء شريط التمرير داخل بطاقة التسجيل */
+        .auth-card::-webkit-scrollbar { width: 5px; }
+        .auth-card::-webkit-scrollbar-track { background: transparent; }
+        .auth-card::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 10px; }
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .auth-logo .icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border-radius: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(44, 95, 45, 0.2);
+        }
+
+        .auth-logo h2 {
+            font-size: 22px;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .auth-logo p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 5px 0 0 0;
+        }
+
+        /* نظام التبويب (Tabs) */
+        .auth-tabs {
+            display: flex;
+            background: #EDF2F7;
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .auth-tab {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .auth-tab.active {
+            background: var(--surface);
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* حقول الإدخال */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .input-wrapper input, .input-wrapper textarea, .input-wrapper select {
+            width: 100%;
+            padding: 12px 42px 12px 15px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 14px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.2s;
+            background: #FCFDFE;
+            color: var(--text-main);
+        }
+
+        .input-wrapper select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+        
+        .input-wrapper textarea {
+            padding-right: 42px; 
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .input-wrapper input:focus, .input-wrapper textarea:focus, .input-wrapper select:focus {
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.08);
+        }
+
+        /* الأزرار */
+        .btn-auth-submit {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 25px;
+        }
+
+        .btn-auth-submit:hover {
+            background: #204621;
+        }
+
+        .btn-auth-submit:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        /* نظام التنبيهات المدمج الطائر (Toast) */
+        .toast-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s ease-in-out;
+        }
+        .toast-box.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+        .toast-success { background: var(--success); }
+        .toast-error { background: var(--danger); }
+    </style>
+</head>
+<body>
+
+    <div id="authToast" class="toast-box"></div>
+
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            
+           <div style="text-align: right; margin-bottom: 10px;">
+                <button onclick="window.history.back()" style="background: none; border: none; font-size: 16px; font-weight: 700; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                    <i class="fa-solid fa-arrow-right"></i> رجوع
+                </button>
+            </div>
+            
+            <div class="auth-logo">
+                <div class="icon"><i class="fa-solid fa-sparkles"></i></div>
+                <h2>متجر صاحب علوش</h2>
+                <p id="authSubTitle">سجل دخولك لتتبع فواتيرك وطلباتك</p>
+            </div>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" onclick="window.switchTab('login')">تسجيل الدخول</button>
+                <button class="auth-tab" id="tabRegister" onclick="window.switchTab('register')">إنشاء حساب</button>
+            </div>
+
+            <form id="loginForm" onsubmit="window.handleLogin(event)">
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="loginPhone" placeholder="مثال: 07700000000" required minlength="11" maxlength="11" pattern="[0-9]{11}" title="يرجى إدخال رقم هاتف مكون من 11 رقماً فقط">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn-auth-submit" id="loginBtn">
+                    دخول للحساب <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </form>
+
+            <form id="registerForm" onsubmit="window.handleRegister(event)" style="display: none;">
+                
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="regName" placeholder="اكتب اسمك الثلاثي الكريم" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>رقم الهاتف</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="tel" id="regPhone" placeholder="مثال: 07700000000" required minlength="11" maxlength="11" pattern="[0-9]{11}" title="يرجى إدخال رقم هاتف مكون من 11 رقماً فقط">
+                    </div>
+                </div>
+                
+                <hr style="border: 0; border-top: 1px dashed var(--border-color); margin: 20px 0;">
+
+                <div class="form-group">
+                    <label>المحافظة (إجباري)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-city"></i>
+                        <select id="custCity" required>
+                            <option value="" disabled selected>اختر المحافظة...</option>
+                            <option value="بغداد">بغداد</option>
+                            <option value="البصرة">البصرة</option>
+                            <option value="نينوى">نينوى</option>
+                            <option value="أربيل">أربيل</option>
+                            <option value="النجف">النجف</option>
+                            <option value="كربلاء">كربلاء</option>
+                            <option value="بابل">بابل</option>
+                            <option value="ذي قار">ذي قار</option>
+                            <option value="ميسان">ميسان</option>
+                            <option value="واسط">واسط</option>
+                            <option value="المثنى">المثنى</option>
+                            <option value="الديوانية">الديوانية</option>
+                            <option value="الأنبار">الأنبار</option>
+                            <option value="صلاح الدين">صلاح الدين</option>
+                            <option value="كركوك">كركوك</option>
+                            <option value="ديالى">ديالى</option>
+                            <option value="السليمانية">السليمانية</option>
+                            <option value="دهوك">دهوك</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>المنطقة والحي (إجباري)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-location-crosshairs"></i>
+                        <input type="text" id="custArea" placeholder="مثال: الكرادة، شارع 62، محلة..." required minlength="3">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>أقرب نقطة دالة (إجباري)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-map-pin"></i>
+                        <input type="text" id="custLandmark" placeholder="مثال: بالقرب من مدرسة دجلة، أو مقابل صيدلية..." required minlength="3">
+                    </div>
+                </div>
+
+                <hr style="border: 0; border-top: 1px dashed var(--border-color); margin: 20px 0;">
+
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="regPassword" placeholder="اختر كلمة مرور قوية" required minlength="6">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>تأكيد كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="regConfirmPassword" placeholder="أعد كتابة كلمة المرور للتأكيد" required minlength="6">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-auth-submit" id="regBtn">
+                    تأكيد وإنشاء الحساب <i class="fa-solid fa-user-plus"></i>
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, addDoc, getDocs, query, where } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.showToast = (message, type = 'success') => {
+            const toast = document.getElementById('authToast');
+            toast.textContent = message;
+            toast.className = `toast-box show ${type === 'success' ? 'toast-success' : 'toast-error'}`;
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        };
+
+        window.switchTab = (mode) => {
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const subTitle = document.getElementById('authSubTitle');
+
+            if (mode === 'login') {
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                loginForm.style.display = 'block';
+                registerForm.style.display = 'none';
+                subTitle.textContent = "سجل دخولك لتتبع فواتيرك وطلباتك";
+            } else {
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+                loginForm.style.display = 'none';
+                registerForm.style.display = 'block';
+                subTitle.textContent = "انضم إلينا الآن وتمتع بتجربة شراء فريدة";
+            }
+        };
+
+        function cleanPhoneNumber(phone) {
+            let p = phone.trim();
+            if(p.startsWith('+964')) p = '0' + p.substring(4);
+            if(p.startsWith('964')) p = '0' + p.substring(3);
+            return p;
+        }
+
+        // --- 1. معالجة عملية تسجيل الدخول ---
+        window.handleLogin = async (e) => {
+            e.preventDefault();
+            const phoneInput = document.getElementById('loginPhone').value;
+            const passwordInput = document.getElementById('loginPassword').value;
+            const loginBtn = document.getElementById('loginBtn');
+            const cleanPhone = cleanPhoneNumber(phoneInput);
+
+            if (cleanPhone.length !== 11 || isNaN(cleanPhone)) {
+                window.showToast("يجب أن يتكون رقم الهاتف من 11 رقماً تماماً!", "error");
+                return;
+            }
+
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري التحقق...';
+
+            try {
+                const customersRef = collection(db, "customers");
+                const q = query(customersRef, where("phone", "==", cleanPhone));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    window.showToast("رقم الهاتف هذا غير مسجل لدينا! يرجى إنشاء حساب جديد.", "error");
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = 'دخول للحساب <i class="fa-solid fa-arrow-left"></i>';
+                    return;
+                }
+
+                const customerDoc = querySnapshot.docs[0].data();
+
+                if (customerDoc.password !== passwordInput) {
+                    window.showToast("كلمة المرور غير صحيحة!", "error");
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = 'دخول للحساب <i class="fa-solid fa-arrow-left"></i>';
+                    return;
+                }
+
+                if (customerDoc.isBlocked === true) {
+                    window.showToast("عذراً، هذا الحساب تم تجميده مؤقتاً من قبل الإدارة. يرجى التواصل معنا.", "error");
+                    loginBtn.disabled = false;
+                    loginBtn.innerHTML = 'دخول للحساب <i class="fa-solid fa-arrow-left"></i>';
+                    return;
+                }
+
+                // حفظ البيانات محلياً للاستخدام أثناء الدفع
+                const customerData = { 
+                    name: customerDoc.name, 
+                    phone: customerDoc.phone,
+                    address: customerDoc.address || "" 
+                };
+                localStorage.setItem('sahib_alosh_customer', JSON.stringify(customerData));
+
+                window.showToast("تم تسجيل الدخول بنجاح! أهلاً بك.");
+                setTimeout(() => { window.location.href = 'account.html'; }, 600);
+
+            } catch (error) {
+                console.error(error);
+                window.showToast("حدث خطأ أثناء الاتصال بالنظام، حاول مجدداً.", "error");
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = 'دخول للحساب <i class="fa-solid fa-arrow-left"></i>';
+            }
+        };
+
+        // --- 2. معالجة إنشاء حساب جديد ---
+        window.handleRegister = async (e) => {
+            e.preventDefault();
+            
+            // جلب القيم من الحقول
+            const name = document.getElementById('regName').value.trim();
+            const phoneInput = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const regBtn = document.getElementById('regBtn');
+            const cleanPhone = cleanPhoneNumber(phoneInput);
+
+            // جلب تفاصيل العنوان
+            const city = document.getElementById('custCity').value;
+            const area = document.getElementById('custArea').value.trim();
+            const landmark = document.getElementById('custLandmark').value.trim();
+
+            if(name.length < 3) {
+                window.showToast("يرجى كتابة الاسم الثلاثي بشكل واضح.", "error");
+                return;
+            }
+
+            if (cleanPhone.length !== 11 || isNaN(cleanPhone)) {
+                window.showToast("يجب أن يتكون رقم الهاتف من 11 رقماً تماماً!", "error");
+                return;
+            }
+
+            // التحقق من أن حقول العنوان معبأة
+            if(!city) {
+                window.showToast("يرجى اختيار المحافظة من القائمة.", "error");
+                return;
+            }
+            if(area.length < 3) {
+                window.showToast("يرجى كتابة المنطقة والحي بشكل صحيح.", "error");
+                return;
+            }
+            if(landmark.length < 3) {
+                window.showToast("يرجى كتابة أقرب نقطة دالة للمنزل.", "error");
+                return;
+            }
+
+            if(password !== confirmPassword) {
+                window.showToast("كلمتا المرور غير متطابقتين!", "error");
+                return;
+            }
+
+            regBtn.disabled = true;
+            regBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري إنشاء الحساب...';
+
+            try {
+                const customersRef = collection(db, "customers");
+                const q = query(customersRef, where("phone", "==", cleanPhone));
+                const checkSnapshot = await getDocs(q);
+
+                if (!checkSnapshot.empty) {
+                    window.showToast("رقم الهاتف هذا مسجل بالفعل مسبقاً! يمكنك تسجيل الدخول مباشرة.", "error");
+                    regBtn.disabled = false;
+                    regBtn.innerHTML = 'تأكيد وإنشاء الحساب <i class="fa-solid fa-user-plus"></i>';
+                    return;
+                }
+
+                // دمج العنوان في نص واحد واضح لحفظه
+                const fullAddress = `${city}، ${area}، أقرب نقطة دالة: ${landmark}`;
+
+                // إضافة العميل لقاعدة البيانات
+                await addDoc(customersRef, {
+                    name: name,
+                    phone: cleanPhone,
+                    address: fullAddress, // رفع العنوان التفصيلي
+                    password: password,
+                    isBlocked: false,
+                    createdAt: new Date()
+                });
+
+                // حفظ البيانات محلياً لتعبئتها تلقائياً في سلة الشراء
+                const customerData = { name: name, phone: cleanPhone, address: fullAddress };
+                localStorage.setItem('sahib_alosh_customer', JSON.stringify(customerData));
+
+                window.showToast("مبارك! تم إنشاء حسابك بنجاح وجاري توجيهك.");
+                setTimeout(() => { window.location.href = 'account.html'; }, 600);
+
+            } catch (error) {
+                console.error(error);
+                window.showToast("فشل إنشاء الحساب، يرجى المحاولة مرة أخرى لاحقاً.", "error");
+                regBtn.disabled = false;
+                regBtn.innerHTML = 'تأكيد وإنشاء الحساب <i class="fa-solid fa-user-plus"></i>';
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عطاريات صاحب علوش | المفضلة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. المتغيرات والأساسيات
+        ========================================== */
+        :root {
+            --primary: #2C5F2D; --primary-light: #97BC62; --accent: #D4A373;
+            --bg-color: #F8F9FA; --card-bg: #FFFFFF; --text-main: #2D3748;
+            --text-muted: #718096; --danger: #E53E3E; --whatsapp: #25D366;
+            --shadow: 0 10px 20px rgba(0,0,0,0.05); --border-radius: 16px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+        
+        /* إضافة مساحة سفلية دائماً لعدم تغطية المحتوى بالشريط السفلي */
+        body { background-color: var(--bg-color); color: var(--text-main); overflow-x: hidden; padding-bottom: 80px; }
+        
+        /* ==========================================
+           2. الهيدر الموحد (تطبيق هاتف)
+        ========================================== */
+        .header { background: var(--card-bg); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        .nav-container { max-width: 1200px; margin: 0 auto; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .brand-icon { background: var(--primary); color: white; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+        .brand-text h1 { font-size: 18px; color: var(--primary); font-weight: 900; line-height: 1.1; }
+        .brand-text span { font-size: 11px; color: var(--text-muted); }
+        
+        /* إخفاء قائمة الحاسوب القديمة بشكل دائم */
+        .desktop-nav { display: none !important; }
+
+        .nav-actions { display: flex; gap: 10px; align-items: center; margin-right: auto; }
+        .cart-btn { position: relative; background: #f1f5f9; color: var(--text-main); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; cursor: pointer; border: none; transition: 0.3s; }
+        .cart-btn:hover { background: #e2e8f0; color: var(--primary); }
+        .cart-badge { position: absolute; top: -2px; right: -2px; background: var(--accent); color: white; font-size: 10px; font-weight: bold; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+
+        /* ==========================================
+           3. شريط التنقل السفلي (دائم الظهور)
+        ========================================== */
+        .mobile-bottom-nav { 
+            display: flex; 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            width: 100%; 
+            background: var(--card-bg); 
+            justify-content: space-around; 
+            padding: 12px 5px; 
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.05); 
+            border-top: 1px solid #edf2f7; 
+            z-index: 999; 
+        }
+        .nav-item { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 5px; 
+            color: var(--text-muted); 
+            text-decoration: none; 
+            font-size: 11px; 
+            font-weight: 800; 
+            flex: 1; 
+            text-align: center; 
+            transition: 0.2s;
+        }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item:hover { color: var(--primary-light); }
+        
+        .nav-item-container { position: relative; }
+        .icon-badge-nav { 
+            position: absolute; 
+            top: -6px; 
+            right: 20%; 
+            background: var(--accent); 
+            color: white; 
+            font-size: 10px; 
+            font-weight: bold; 
+            width: 18px; 
+            height: 18px; 
+            border-radius: 50%; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+        }
+
+        /* ==========================================
+           4. تنسيقات البطاقات المطابقة للهاتف
+        ========================================== */
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
+        .section-title { font-size: 18px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .section-title i { color: var(--danger); }
+
+        /* الشبكة مبنية لتظهر كبطاقات صغيرة مثل الهاتف */
+        .favorites-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+
+        .product-card { background: var(--card-bg); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.03); transition: 0.3s; position: relative; display: flex; flex-direction: column; }
+        .product-card:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(0,0,0,0.1); }
+        
+        .product-img { width: 100%; height: 140px; object-fit: contain; background-color: #fcfcfc; padding: 8px; }
+        
+        .product-info { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+        .product-info h3 { font-size: 13px; font-weight: 800; margin-bottom: 5px; color: var(--text-main); line-height: 1.4; min-height: 36px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        .product-desc { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+        .min-order-badge { font-size: 10px; color: var(--danger); font-weight: bold; margin-bottom: 8px; display: block; }
+        
+        .price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+        .product-price { font-weight: 900; color: var(--accent); font-size: 14px; }
+        
+        .btn-remove-fav { position: absolute; top: 8px; left: 8px; background: rgba(255, 255, 255, 0.9); border: none; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--danger); cursor: pointer; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1); z-index: 10; }
+        .btn-remove-fav:hover { transform: scale(1.1); background: #fee2e2; }
+
+        .btn-add-cart { background: var(--primary); color: white; border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; }
+        .btn-add-cart:hover { background: #214822; transform: scale(1.05); }
+
+        .empty-favorites { text-align: center; padding: 60px 20px; background: var(--card-bg); border-radius: var(--border-radius); box-shadow: var(--shadow); grid-column: 1 / -1; }
+        .empty-favorites i { font-size: 50px; color: #cbd5e1; margin-bottom: 15px; }
+        .empty-favorites h3 { font-size: 18px; font-weight: 800; color: var(--text-main); margin-bottom: 10px; }
+        .empty-favorites p { color: var(--text-muted); margin-bottom: 20px; font-size: 13px; }
+        .btn-shopping { background: var(--primary); color: white; padding: 10px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 14px; display: inline-block; transition: 0.3s; }
+
+        /* ==========================================
+           5. القائمة الجانبية للسلة
+        ========================================== */
+        .cart-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1001; display: none; opacity: 0; transition: 0.3s; }
+        .cart-overlay.active { display: block; opacity: 1; }
+        
+        .cart-sidebar { position: fixed; top: 0; left: -350px; width: 320px; max-width: 100%; height: 100%; background: var(--card-bg); z-index: 1002; transition: 0.3s ease-in-out; display: flex; flex-direction: column; box-shadow: 5px 0 15px rgba(0,0,0,0.1); }
+        .cart-sidebar.active { left: 0; }
+        .cart-header { padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #edf2f7; }
+        .cart-header h3 { font-size: 16px; font-weight: 800; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .close-cart { background: none; border: none; font-size: 18px; color: var(--text-muted); cursor: pointer; }
+        .cart-items { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; }
+        
+        .cart-item { display: flex; align-items: center; gap: 12px; padding-bottom: 15px; border-bottom: 1px solid #edf2f7; flex-direction: row-reverse; }
+        .cart-item-img { width: 60px; height: 60px; border-radius: 10px; object-fit: contain; background-color: #fcfcfc; padding: 5px; border: 1px solid rgba(0,0,0,0.03); }
+        .cart-item-info { flex: 1; text-align: right; }
+
+        .cart-item-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; color: var(--text-main); }
+        .cart-item-price { font-size: 13px; color: var(--accent); font-weight: bold; margin-bottom: 8px; }
+        .cart-qty-controls { display: flex; align-items: center; gap: 8px; background: #f8f9fa; width: fit-content; padding: 2px 6px; border-radius: 8px; margin-right: auto; }
+        .cart-qty-btn { background: none; border: none; font-size: 13px; cursor: pointer; color: var(--primary); font-weight: bold; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center;}
+        .cart-item-remove { color: var(--danger); background: none; border: none; cursor: pointer; font-size: 15px; padding: 5px; }
+        .cart-footer { padding: 15px 20px; border-top: 1px solid #edf2f7; background: #fff; }
+        .cart-total { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; margin-bottom: 15px; color: var(--text-main); }
+        .checkout-btn { width: 100%; background: var(--whatsapp); color: white; border: none; padding: 12px; border-radius: 10px; font-size: 15px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+        /* ==========================================
+           6. نافذة تفاصيل المنتج (Modal)
+        ========================================== */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; opacity: 0; visibility: hidden; transition: 0.3s; backdrop-filter: blur(3px); }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+        .product-modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -40%); width: 92%; max-width: 400px; background: var(--card-bg); border-radius: 16px; z-index: 2001; opacity: 0; visibility: hidden; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .product-modal.active { transform: translate(-50%, -50%); opacity: 1; visibility: visible; }
+        
+        .modal-close { position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; background: rgba(0,0,0,0.5); color: white; border: none; border-radius: 50%; font-size: 16px; cursor: pointer; z-index: 10; display: flex; align-items: center; justify-content: center; }
+        .modal-img-container { width: 100%; height: 200px; background: #f8f9fa; position: relative; }
+        .modal-img-container img { width: 100%; height: 100%; object-fit: contain; padding: 15px; }
+        
+        .modal-content { padding: 15px; }
+        .modal-title { font-size: 16px; font-weight: 900; color: var(--text-main); margin-bottom: 5px; }
+        .modal-desc { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.5; }
+        .modal-price-box { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; padding: 10px 15px; border-radius: 10px; margin-bottom: 12px; border: 1px solid #edf2f7; }
+        .modal-price-label { font-size: 12px; color: var(--text-muted); font-weight: bold; }
+        .modal-price-value { font-size: 15px; font-weight: 900; color: var(--accent); }
+        
+        .modal-controls { display: flex; flex-direction: column; gap: 10px; }
+        .qty-selector { display: flex; justify-content: space-between; align-items: center; background: white; border: 2px solid #edf2f7; border-radius: 10px; padding: 4px; }
+        .qty-btn { width: 35px; height: 35px; background: #f8f9fa; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; color: var(--primary); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .qty-display { font-size: 15px; font-weight: bold; width: 45px; text-align: center; border: none; background: transparent; color: var(--text-main); }
+        .modal-add-btn { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 10px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="nav-container">
+            <a href="dashbord/login.html" class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+                <div class="brand-text">
+                    <h1>صاحب علوش</h1>
+                    <span>للعطارة والأعشاب</span>
+                </div>
+            </a>
+
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="toggleCart()">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-badge" id="cartBadgeDesktop">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title"><i class="fa-solid fa-heart"></i> قائمة المفضلة</h2>
+        </div>
+        
+        <div class="favorites-grid" id="favoritesContainer">
+            <div style="text-align: center; width: 100%; grid-column: 1/-1; padding: 40px;">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 30px; color: var(--primary);"></i>
+                <p style="margin-top: 10px; color: var(--text-muted); font-size: 13px;">جاري تحميل المنتجات المفضلة...</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item"><i class="fa-solid fa-house"></i><span>الرئيسية</span></a>
+        <a href="categories.html" class="nav-item"><i class="fa-solid fa-border-all"></i><span>الأقسام</span></a>
+        
+        <a href="#" class="nav-item nav-item-container" onclick="toggleCart(); return false;">
+            <i class="fa-solid fa-cart-shopping"></i><span>السلة</span><span class="icon-badge-nav" id="cartBadgeMobile">0</span>
+        </a>
+        
+        <a href="favorites.html" class="nav-item active"><i class="fa-solid fa-heart"></i><span>المفضلة</span></a>
+        
+        <a href="../shaib allosh/account/account.html" class="nav-item"><i class="fa-regular fa-user"></i><span>حسابي</span></a>
+    </nav>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3><i class="fa-solid fa-cart-shopping"></i> سلة المشتريات</h3>
+            <button class="close-cart" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="cart-items" id="cartItems"></div>
+        
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>المجموع الكلي:</span>
+                <span id="cartTotalText">0 د.ع</span>
+            </div>
+            <button class="checkout-btn" onclick="sendOrderToWhatsApp()">
+                <i class="fa-brands fa-whatsapp"></i> اطلب هسه على الواتساب
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="productModalOverlay" onclick="closeProductModal()"></div>
+    <div class="product-modal" id="productModal">
+        <button class="modal-close" onclick="closeProductModal()"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-img-container">
+            <img id="modalProductImage" src="" alt="Product">
+        </div>
+        <div class="modal-content">
+            <h3 class="modal-title" id="modalProductName">اسم المنتج</h3>
+            <p class="modal-desc" id="modalProductDesc">وصف المنتج يظهر هنا...</p>
+            
+            <div class="min-order-badge" style="margin-bottom: 10px; font-size: 11px;">
+                <i class="fa-solid fa-box-open"></i> أقل كمية للطلب: <span id="modalMinOrder">1</span>
+            </div>
+
+            <div class="modal-price-box">
+                <span class="modal-price-label">السعر الإجمالي:</span>
+                <span class="modal-price-value"><span id="modalTotalPrice">0</span> د.ع</span>
+            </div>
+            
+            <div class="modal-controls">
+                <div class="qty-selector">
+                    <button class="qty-btn" onclick="changeModalQty(-1)" id="modalMinusBtn">-</button>
+                    <input type="number" class="qty-display" id="modalQtyInput" value="1" readonly>
+                    <button class="qty-btn" onclick="changeModalQty(1)">+</button>
+                </div>
+                <button class="modal-add-btn" onclick="addToCartFromModal()">
+                    <i class="fa-solid fa-cart-plus"></i> أضف إلى السلة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        let favorites = JSON.parse(localStorage.getItem('sahib_alosh_favs')) || [];
+        let cart = JSON.parse(localStorage.getItem('sahib_alosh_cart')) || [];
+        
+        window.globalProductsList = [];
+        let currentModalProduct = null;
+        let currentModalQty = 1;
+
+        const favContainer = document.getElementById('favoritesContainer');
+
+        function updateCartBadges() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartBadgeDesktop').textContent = totalItems;
+            document.getElementById('cartBadgeMobile').textContent = totalItems;
+        }
+
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartTotalText = document.getElementById('cartTotalText');
+            
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted); margin-top:20px;">السلة فارغة حالياً</p>';
+                cartTotalText.textContent = '0 د.ع';
+                return;
+            }
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                const minOrder = item.minOrder || 1;
+                
+                // هنا تم التصحيح لضمان قراءة الصورة بشكل مطابق لصفحة الاندكس
+                const itemImg = item.imageUrl || item.image || 'https://via.placeholder.com/60';
+
+                cartItemsContainer.innerHTML += `
+                    <div class="cart-item">
+                        <button class="cart-item-remove" onclick="removeFromCart('${item.id}')">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                        <div class="cart-item-info">
+                            <h4 class="cart-item-title">${item.name}</h4>
+                            <div class="cart-item-price">${(item.price * item.qty).toLocaleString()} د.ع</div>
+                            <div class="cart-qty-controls">
+                                <button class="cart-qty-btn" onclick="updateCartQty('${item.id}', -1)" ${item.qty <= minOrder ? 'disabled' : ''}>-</button>
+                                <span>${item.qty}</span>
+                                <button class="cart-qty-btn" onclick="updateCartQty('${item.id}', 1)">+</button>
+                            </div>
+                        </div>
+                        <img src="${itemImg}" alt="${item.name}" class="cart-item-img">
+                    </div>
+                `;
+            });
+
+            cartTotalText.textContent = total.toLocaleString() + ' د.ع';
+            updateCartBadges();
+        }
+
+        window.toggleCart = () => {
+            const sidebar = document.getElementById('cartSidebar');
+            const overlay = document.getElementById('cartOverlay');
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            if(sidebar.classList.contains('active')) {
+                renderCart();
+            }
+        };
+
+        window.updateCartQty = (id, change) => {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                const minOrder = item.minOrder || 1;
+                const newQty = item.qty + change;
+                if (newQty >= minOrder) {
+                    item.qty = newQty;
+                    localStorage.setItem('sahib_alosh_cart', JSON.stringify(cart));
+                    renderCart();
+                    updateCartBadges();
+                }
+            }
+        };
+
+        window.removeFromCart = (id) => {
+            cart = cart.filter(item => item.id !== id);
+            localStorage.setItem('sahib_alosh_cart', JSON.stringify(cart));
+            renderCart();
+            updateCartBadges();
+        };
+
+        window.sendOrderToWhatsApp = () => {
+            if (cart.length === 0) {
+                alert("السلة فارغة، أضف منتجات أولاً.");
+                return;
+            }
+            let message = "مرحباً صاحب علوش، أود طلب التالي:%0A%0A";
+            let total = 0;
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.qty;
+                total += itemTotal;
+                message += `${index + 1}. ${item.name} - الكمية: ${item.qty} - السعر: ${itemTotal.toLocaleString()} د.ع%0A`;
+            });
+            message += `%0Aالمجموع الكلي: ${total.toLocaleString()} د.ع`;
+            const phone = "9647715204894"; 
+            window.open(`https://wa.me/${phone}?text=${message}`, '_blank');
+        };
+
+        window.quickAddToCart = (id, name, price, imageUrl, minOrder) => {
+            const existingItem = cart.find(item => item.id === id);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                // التصحيح الأهم: تغيير image إلى imageUrl ليتوافق مع الاندكس
+                cart.push({
+                    id: id, name: name, price: price, imageUrl: imageUrl, qty: minOrder, minOrder: minOrder
+                });
+            }
+            localStorage.setItem('sahib_alosh_cart', JSON.stringify(cart));
+            updateCartBadges();
+            renderCart(); 
+            if (!document.getElementById('cartSidebar').classList.contains('active')) {
+                window.toggleCart();
+            }
+        };
+
+        // ==========================================
+        // التحكم بالـ Modal والشروط الخاصة بالمخزون
+        // ==========================================
+        window.openProductModal = (id) => {
+            const prod = window.globalProductsList.find(p => p.id === id);
+            if(!prod || !prod.isAvailable) return;
+
+            const minOrder = prod.minOrder ? parseInt(prod.minOrder) : 1;
+            currentModalProduct = { ...prod, minOrder };
+            currentModalQty = minOrder;
+
+            document.getElementById('modalProductImage').src = prod.imageUrl;
+            document.getElementById('modalProductName').textContent = prod.name;
+            document.getElementById('modalProductDesc').textContent = prod.desc || 'لا يوجد وصف إضافي للمنتج.';
+            document.getElementById('modalMinOrder').textContent = minOrder;
+            
+            updateModalDisplay();
+
+            document.getElementById('productModalOverlay').classList.add('active');
+            document.getElementById('productModal').classList.add('active');
+        };
+
+        window.closeProductModal = () => {
+            document.getElementById('productModalOverlay').classList.remove('active');
+            document.getElementById('productModal').classList.remove('active');
+            currentModalProduct = null;
+        };
+
+        window.changeModalQty = (change) => {
+            if (!currentModalProduct) return;
+            const newQty = currentModalQty + change;
+            if (newQty >= currentModalProduct.minOrder) {
+                currentModalQty = newQty;
+                updateModalDisplay();
+            }
+        };
+
+        function updateModalDisplay() {
+            if (!currentModalProduct) return;
+            document.getElementById('modalQtyInput').value = currentModalQty;
+            const total = currentModalProduct.price * currentModalQty;
+            document.getElementById('modalTotalPrice').textContent = total.toLocaleString();
+            document.getElementById('modalMinusBtn').disabled = (currentModalQty <= currentModalProduct.minOrder);
+        }
+
+        window.addToCartFromModal = () => {
+            if (!currentModalProduct) return;
+            const existingItem = cart.find(item => item.id === currentModalProduct.id);
+            if (existingItem) {
+                existingItem.qty += currentModalQty;
+            } else {
+                // التصحيح: توحيد المسمى imageUrl بدلا من image
+                cart.push({
+                    id: currentModalProduct.id,
+                    name: currentModalProduct.name,
+                    price: currentModalProduct.price,
+                    imageUrl: currentModalProduct.imageUrl,
+                    qty: currentModalQty,
+                    minOrder: currentModalProduct.minOrder
+                });
+            }
+            localStorage.setItem('sahib_alosh_cart', JSON.stringify(cart));
+            updateCartBadges();
+            closeProductModal();
+            window.toggleCart();
+        };
+
+        async function loadFavorites() {
+            if (favorites.length === 0) {
+                showEmptyState();
+                return;
+            }
+
+            try {
+                window.globalProductsList = [];
+                const querySnapshot = await getDocs(collection(db, "products"));
+                let html = '';
+                let foundAny = false;
+
+                querySnapshot.forEach((doc) => {
+                    const p = { id: doc.id, ...doc.data() };
+                    
+                    if (favorites.includes(p.id)) {
+                        foundAny = true;
+                        window.globalProductsList.push(p);
+                        
+                        const minOrder = p.minOrder ? p.minOrder : 1;
+                        const stockOpacity = p.isAvailable ? "1" : "0.5";
+                        const outOfStockText = p.isAvailable ? "" : "<span style='color: red; font-size: 11px; font-weight:bold; display:block; margin-bottom: 5px;'>نفذ المخزون</span>";
+                        const minOrderHtml = minOrder > 1 ? `<span class="min-order-badge">أقل كمية: ${minOrder}</span>` : '';
+                        const safeName = p.name.replace(/'/g, "\\'");
+
+                        const cardClickEvent = p.isAvailable ? `onclick="openProductModal('${p.id}')"` : '';
+                        const cardCursor = p.isAvailable ? 'cursor: pointer;' : 'cursor: default;';
+
+                        html += `
+                            <div class="product-card" id="fav-card-${p.id}" style="opacity: ${stockOpacity}; ${cardCursor}" ${cardClickEvent}>
+                                <button class="btn-remove-fav" onclick="event.stopPropagation(); removeFromFavorites('${p.id}')" title="إزالة من المفضلة">
+                                    <i class="fa-solid fa-heart-crack"></i>
+                                </button>
+                                <img src="${p.imageUrl}" alt="${p.name}" class="product-img">
+                                <div class="product-info">
+                                    <h3>${p.name}</h3>
+                                    ${outOfStockText}
+                                    <p class="product-desc">${p.desc || ''}</p>
+                                    ${minOrderHtml}
+                                    <div class="price-row">
+                                        <span class="product-price">${(p.price).toLocaleString()} د.ع</span>
+                                        <button class="btn-add-cart" 
+                                            ${!p.isAvailable ? 'disabled style="background:gray"' : `onclick="event.stopPropagation(); quickAddToCart('${p.id}', '${safeName}', ${p.price}, '${p.imageUrl}', ${minOrder})"`} 
+                                            title="إضافة">
+                                            <i class="fa-solid fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+
+                if (foundAny) {
+                    favContainer.innerHTML = html;
+                } else {
+                    showEmptyState();
+                }
+
+            } catch (error) {
+                console.error("Error loading products: ", error);
+                favContainer.innerHTML = '<div style="text-align: center; width: 100%; color: var(--danger); padding: 20px;">حدث خطأ أثناء جلب البيانات.</div>';
+            }
+        }
+
+        function showEmptyState() {
+            favContainer.innerHTML = `
+                <div class="empty-favorites" style="text-align: center; padding: 50px 20px;">
+                    <i class="fa-regular fa-heart" style="font-size: 50px; color: #cbd5e1; margin-bottom: 15px;"></i>
+                    <h3 style="font-size: 20px; color: var(--text-main); margin-bottom: 10px;">قائمة المفضلة فارغة</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">لم تقم بإضافة أي منتج إلى المفضلة حتى الآن.</p>
+                    <a href="index.html" class="btn-whatsapp" style="display: inline-flex; width: max-content; padding: 10px 20px; background: var(--primary);">تصفح المنتجات</a>
+                </div>
+            `;
+            favContainer.style.display = 'block'; 
+        }
+
+        window.removeFromFavorites = (productId) => {
+            favorites = favorites.filter(id => id !== productId);
+            localStorage.setItem('sahib_alosh_favs', JSON.stringify(favorites));
+            
+            const card = document.getElementById(`fav-card-${productId}`);
+            if (card) {
+                card.style.transform = 'scale(0.8)';
+                card.style.opacity = '0';
+                setTimeout(() => {
+                    card.remove();
+                    if (favorites.length === 0) {
+                        showEmptyState();
+                    }
+                }, 300);
+            }
+        }
+
+        updateCartBadges();
+        renderCart();
+        loadFavorites();
+</script>
+</body>
+</html>

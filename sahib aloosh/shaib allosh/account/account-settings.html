@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إعدادات حسابي | صاحب علوش</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #2C5F2D;
+            --primary-light: #97BC62;
+            --accent: #D4A373;
+            --bg-color: #f1f5f9;
+            --surface: #FFFFFF;
+            --text-main: #2D3748;
+            --text-muted: #718096;
+            --border-color: #EDF2F7;
+            --danger: #E53E3E;
+            --success: #38A169;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding-bottom: 40px;
+        }
+
+        /* الترويسة العلوية (App Header) */
+        .app-header {
+            background: var(--surface);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .app-header .back-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+        .app-header .back-btn:hover { background: var(--bg-color); }
+
+        .app-header h1 {
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+            flex: 1;
+            text-align: center;
+            margin-left: 40px; /* لضبط التوسيط */
+        }
+
+        .settings-container {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 0 15px;
+        }
+
+        /* كرت الإعدادات */
+        .settings-card {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .icon-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .icon-header i {
+            font-size: 50px;
+            color: var(--primary);
+            background: var(--primary-light);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 16px;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            box-sizing: border-box;
+            outline: none;
+            transition: 0.2s;
+            background: #FCFDFE;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 3px rgba(44, 95, 45, 0.08);
+        }
+
+        .input-wrapper input:disabled, .input-wrapper input[readonly] {
+            background: #e2e8f0;
+            color: var(--text-muted);
+            cursor: not-allowed;
+            border-color: transparent;
+        }
+
+        /* زر الحفظ */
+        .btn-save {
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-save:hover { background: #204621; }
+        .btn-save:disabled { background: var(--text-muted); cursor: not-allowed; }
+
+        /* Toast */
+        .toast-box {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #333;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s ease-in-out;
+        }
+        .toast-box.show { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .toast-success { background: var(--success); }
+        .toast-error { background: var(--danger); }
+    </style>
+</head>
+<body>
+
+    <div id="authToast" class="toast-box"></div>
+
+    <header class="app-header">
+        <button class="back-btn" onclick="window.history.back()">
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <h1>إعدادات حسابي</h1>
+    </header>
+
+    <main class="settings-container">
+        
+        <div class="settings-card">
+            <div class="icon-header">
+                <i class="fa-solid fa-user-pen"></i>
+            </div>
+
+            <form id="settingsForm" onsubmit="window.handleSaveSettings(event)">
+                
+                <!-- رقم الهاتف (ثابت ولا يتغير لأنه معرف الحساب) -->
+                <div class="form-group">
+                    <label>رقم الهاتف (معرف الحساب)</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-phone"></i>
+                        <input type="text" id="custPhone" readonly dir="ltr" style="text-align: right;">
+                    </div>
+                </div>
+
+                <!-- الاسم الكامل -->
+                <div class="form-group">
+                    <label>الاسم الكامل</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="custName" placeholder="أدخل اسمك الكريم" required minlength="3">
+                    </div>
+                </div>
+
+                <!-- كلمة المرور -->
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="text" id="custPassword" placeholder="كلمة المرور الخاصة بك" required minlength="6">
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-top: 5px;">يمكنك مسحها وكتابة كلمة مرور جديدة لتغييرها.</p>
+                </div>
+
+                <button type="submit" class="btn-save" id="saveBtn">
+                    حفظ التعديلات <i class="fa-solid fa-floppy-disk"></i>
+                </button>
+            </form>
+        </div>
+
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAd0PVeMJ-HBv-4CMDVOSxUM86g9JfFWlo",
+            authDomain: "sahib-alosh-store.firebaseapp.com",
+            projectId: "sahib-alosh-store",
+            storageBucket: "sahib-alosh-store.firebasestorage.app",
+            messagingSenderId: "1029081325266",
+            appId: "1:1029081325266:web:2fc355efe7195a6e2fd70b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // دالة الإشعارات
+        window.showToast = (message, type = 'success') => {
+            const toast = document.getElementById('authToast');
+            toast.textContent = message;
+            toast.className = `toast-box show ${type === 'success' ? 'toast-success' : 'toast-error'}`;
+            setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        };
+
+        // فحص وجود الحساب في المتصفح
+        const currentCustomer = JSON.parse(localStorage.getItem('sahib_alosh_customer'));
+        let docIdToUpdate = null; // للاحتفاظ بالـ ID الخاص بالمستند
+
+        if (!currentCustomer || !currentCustomer.phone) {
+            // إذا لم يكن مسجلاً، أعد توجيهه لتسجيل الدخول
+            window.location.href = 'auth.html';
+        } else {
+            // تعبئة رقم الهاتف فوراً لأنه موجود محلياً
+            document.getElementById('custPhone').value = currentCustomer.phone;
+            
+            // جلب البيانات الباقية (الاسم والباسورد) من قاعدة البيانات
+            const fetchCustomerData = async () => {
+                try {
+                    const q = query(collection(db, "customers"), where("phone", "==", currentCustomer.phone));
+                    const snapshot = await getDocs(q);
+                    
+                    if (!snapshot.empty) {
+                        const custDoc = snapshot.docs[0];
+                        docIdToUpdate = custDoc.id; // حفظ المعرف لنستخدمه عند التحديث
+                        const data = custDoc.data();
+                        
+                        document.getElementById('custName').value = data.name || '';
+                        document.getElementById('custPassword').value = data.password || '';
+                    } else {
+                        window.showToast("حدث خطأ في مزامنة البيانات.", "error");
+                    }
+                } catch (error) {
+                    console.error("Error:", error);
+                    window.showToast("ضعف في الاتصال بالشبكة.", "error");
+                }
+            };
+            fetchCustomerData();
+        }
+
+        // معالجة زر החفظ
+        window.handleSaveSettings = async (e) => {
+            e.preventDefault();
+
+            if (!docIdToUpdate) {
+                window.showToast("خطأ في معرف الحساب! يرجى تحديث الصفحة.", "error");
+                return;
+            }
+
+            const newName = document.getElementById('custName').value.trim();
+            const newPassword = document.getElementById('custPassword').value.trim();
+            const saveBtn = document.getElementById('saveBtn');
+
+            if (newName.length < 3 || newPassword.length < 6) {
+                window.showToast("الاسم أو كلمة المرور قصيرة جداً!", "error");
+                return;
+            }
+
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...';
+
+            try {
+                // تحديث مستند العميل في فايربيز
+                await updateDoc(doc(db, "customers", docIdToUpdate), {
+                    name: newName,
+                    password: newPassword
+                });
+
+                // تحديث الاسم الجديد في الـ Local Storage
+                const updatedData = { name: newName, phone: currentCustomer.phone };
+                localStorage.setItem('sahib_alosh_customer', JSON.stringify(updatedData));
+
+                window.showToast("تم تحديث إعدادات حسابك بنجاح!", "success");
+                
+                // إعادة الزر بعد ثانية
+                setTimeout(() => {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = 'حفظ التعديلات <i class="fa-solid fa-floppy-disk"></i>';
+                }, 1000);
+
+            } catch (error) {
+                console.error(error);
+                window.showToast("فشلت عملية التحديث!", "error");
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = 'حفظ التعديلات <i class="fa-solid fa-floppy-disk"></i>';
+            }
+        };
+    </script>
+</body>
+</html>
