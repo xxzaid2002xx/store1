@@ -1,0 +1,46 @@
+Options -Indexes
+Options +FollowSymLinks
+RewriteEngine On
+
+# ─── حماية مجلد includes من الوصول المباشر ───
+RewriteRule ^includes/      - [F,L]
+
+# ─── السماح لملفات الـ assets ───
+RewriteRule \.(css|js|svg|png|jpg|jpeg|gif|webp|woff|woff2|ico)$ - [L]
+
+# ─── إزالة .php من أي رابط (Clean URLs) ───
+# إذا طُلب /page → يخدم page.php بشفافية كاملة
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^.]+)$        $1.php [L,QSA]
+
+# ─── إعادة توجيه /page.php → /page (إزالة الامتداد من الـ URL) ───
+RewriteCond %{THE_REQUEST} \s/+([^.]+)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# ─── الأمان ───
+<IfModule mod_autoindex.c>
+    Options -Indexes
+</IfModule>
+<FilesMatch "\.(htaccess|htpasswd|ini|env|log|sh|sql)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css               "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png              "access plus 1 month"
+    ExpiresByType image/jpeg             "access plus 1 month"
+    ExpiresByType image/svg+xml          "access plus 1 month"
+</IfModule>
